@@ -1116,7 +1116,41 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     </div>
   </div>
 </div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f2.t">Shortcuts &amp; HUD</h3><p class="lp-p" data-i="f2.p">Work with the keyboard or with the HUD — whatever suits you. Open the HUD to see the whole layout at a glance and drag windows to swap them, or hold ⌃⌥ and use the arrow keys. Same result, your way.</p><kbd class="lp-k">⌥A</kbd></div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f2.t">Reorder with the HUD</h3><p class="lp-p" data-i="f2.p">Open the HUD to see the whole layout at a glance. Drag one window onto another to swap them. Press Return and every window moves to its new place in one go.</p><kbd class="lp-k">⌥A</kbd></div></div>
+        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="8">
+  <div class="clipwrap" data-id="wrap">
+    <div class="stage" data-id="stage">
+      <div class="menubar">
+        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
+      </div>
+      <div class="win editor" data-id="w1">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
+        <div class="body"><div class="ed">
+          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20</div>
+          <div class="code"><span class="k">import</span> AppKit<br><br><span class="k">struct</span> <span class="f">Board</span> {<br>&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>}<br><br><span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>&nbsp;&nbsp;<span class="k">return</span> <span class="f">reconcile</span>(sizes, screen)<br>}</div>
+        </div></div>
+      </div>
+      <div class="win term" data-id="w2">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
+        <div class="body"><div class="tm"><span class="p">~/finestry ❯</span> swift test<br><span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍</div></div>
+      </div>
+      <div class="win browser" data-id="w3">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
+        <div class="url">finestry.app</div>
+        <div class="body"><div class="bpage"><div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div></div></div>
+      </div>
+      <div class="win notes" data-id="w4">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
+        <div class="body"><div class="nt"><h4>Beta checklist</h4><div class="row"><span class="cb on"></span>Layouts per monitor</div><div class="row"><span class="cb on"></span>Crash reports</div><div class="row"><span class="cb"></span>Landing page video</div></div></div>
+      </div>
+      <div class="veil" data-id="veil"></div>
+      <div class="keys" data-id="keys"></div>
+      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
+    </div>
+  </div>
+</div></div>
+          <div class="lp-ftext"><h3 class="lp-h3" data-i="f8.t">Move it with the keyboard</h3><p class="lp-p" data-i="f8.p">Hold ⌃⌥ and the slot of the window in focus lights up. Each arrow moves it one slot further, and when you let go every window jumps to its new place. Sizes stay exactly as they were.</p><kbd class="lp-k">⌃⌥ + ← ↑ ↓ →</kbd></div></div>
         <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="6">
   <div class="clipwrap" data-id="wrap">
     <div class="stage" data-id="stage">
@@ -1588,7 +1622,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'prob.p1':'Terminal se ajusta a su rejilla de caracteres. Algunas apps no bajan de un tamaño mínimo. Si pides un tamaño que la app no acepta, salen gaps torcidos y bordes que se pisan.',
     'prob.p2':'Finestry mide antes cada app: su mínimo real y los pasos en que cambia de tamaño. Después planifica todo el layout con esos datos, así que el primer resultado ya es el bueno.',
     'feat.eyebrow':'Funciones','feat.title':'Cada cosa en su sitio.',
-    'f2.t':'Atajos y HUD','f2.p':'Trabaja con el teclado o con el HUD, lo que te vaya mejor. Abre el HUD para ver todo el layout de un vistazo y arrastra ventanas para intercambiarlas, o mantén ⌃⌥ y usa las flechas. El mismo resultado, a tu manera.',
+    'f2.t':'Reordena con el HUD','f2.p':'Abre el HUD para ver todo el layout de un vistazo. Arrastra una ventana sobre otra para intercambiarlas. Pulsa Intro y todas pasan a su nuevo sitio de una vez.',
     'f3.t':'Redimensionado magnético','f3.p':'Redimensiona una ventana y las vecinas se reajustan para llenar el hueco, como piezas en un tablero magnético. El layout se moldea a tus necesidades sin romperse.',
     'f4.t':'Layouts','f4.p':'Guarda la disposición de tus ventanas como un layout con nombre — Development, Reuniones, Diseño — con cada tamaño que ajustaste a mano. Cambia entre ellos desde las pills en la barra de menú o con un atajo, y toda la pantalla se reorganiza de golpe.',
     'f5.t':'Multi-monitor','f5.p':'Un layout abarca todas las pantallas que tengas. Al aplicarlo, todos los monitores se colocan a la vez, cada ventana en su escritorio correcto.',
@@ -1610,7 +1644,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'foot':'Hecho por Vicent, desarrollador independiente',
     'motto':'Ni un píxel desaprovechado.',
     'f7.t':'Auto-tiling','f7.p':'Abre una ventana nueva y se coloca sola, cogiendo espacio de la ventana que tienes en el foco — como yabai, pero automático. Cierra una y el resto ocupa el hueco. Sin atajos ni menús.',
-    'f8.t':'…o con el teclado','f8.p':'El mismo resultado, sin tocar el ratón. Mantén ⌃⌥ y se ilumina el hueco de la ventana con el foco. Cada flecha la lleva un hueco más allá y, al soltar, todas las ventanas saltan a su nuevo sitio. Dos caminos que llevan al mismo layout: elige el que mejor te venga en cada momento.',
+    'f8.t':'Muévela con el teclado','f8.p':'Mantén ⌃⌥ y se ilumina el hueco de la ventana con el foco. Cada flecha la lleva un hueco más allá y, al soltar, todas las ventanas saltan a su nuevo sitio. Los tamaños se quedan exactamente como estaban.',
     'f9.t':'Memoria de tamaño','f9.p':'Finestry mide el mínimo real de cada app y los pasos con los que redimensiona, y planifica el layout con esos datos. El primer resultado ya es perfecto al píxel — sin gaps torcidos ni bordes que se pisan.',
     'ex.eyebrow':'Y además',
     'ex1.t':'Atajos personalizables','ex1.p':'Configura tu propio atajo para cada acción, incluido saltar directo a un layout concreto.',
