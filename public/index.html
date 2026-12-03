@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Finestry arranges your Mac windows into exact layouts and saves them as scenes. Made by an independent developer.">
+<meta name="description" content="Finestry arranges your Mac windows into exact layouts and saves them for later. Made by an independent developer.">
 <meta property="og:title" content="Finestry">
 <meta property="og:description" content="Perfect layouts. First try. Window tiling for macOS 14+.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222.4%22%20fill%3D%22%23f5a032%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2263%22%20width%3D%2220%22%20height%3D%2218%22%20rx%3D%225%22%20fill%3D%22%2316171c%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2241%22%20width%3D%2244%22%20height%3D%2219%22%20rx%3D%225%22%20fill%3D%22%2316171c%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2218%22%20width%3D%2248%22%20height%3D%2220%22%20rx%3D%225%22%20fill%3D%22%2316171c%22/%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2224.5%22%20r%3D%222.6%22%20fill%3D%22%23ff5f57%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2224.5%22%20r%3D%222.6%22%20fill%3D%22%23febc2e%22/%3E%3Ccircle%20cx%3D%2255%22%20cy%3D%2224.5%22%20r%3D%222.6%22%20fill%3D%22%2328c840%22/%3E%3C/svg%3E">
@@ -79,13 +79,13 @@ section{padding-block:clamp(72px,11vw,140px)}
 .lp-problem .lp-cols p:first-child{color:var(--fg)}
 @media (max-width:760px){.lp-problem .lp-cols{grid-template-columns:1fr}}
 
-.lp-feats{display:grid;gap:clamp(64px,10vw,120px);margin-top:clamp(40px,6vw,72px)}
-.lp-feat{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.lp-feat:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
-.lp-feat:nth-child(even) .lp-ftext{order:-1}
-.lp-ftext{min-width:0}
+.lp-feats{display:grid;gap:clamp(64px,10vw,120px);margin-top:clamp(40px,6vw,72px);counter-reset:feat}
+.lp-feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lp-feat .lp-ftext{order:-1}
+.lp-ftext{min-width:0;position:relative}
+.lp-ftext::before{counter-increment:feat;content:counter(feat,decimal-leading-zero);display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--accent);margin-bottom:6px}
 .lp-ftext .lp-k{display:inline-block;margin-top:18px}
-@media (max-width:820px){.lp-feat,.lp-feat:nth-child(even){grid-template-columns:1fr}.lp-feat:nth-child(even) .lp-ftext{order:0}}
+@media (max-width:820px){.lp-feat{grid-template-columns:1fr}}
 
 .lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px;counter-reset:s}
 .lp-step{border-top:1px solid var(--line);padding-top:20px;min-width:0}
@@ -102,6 +102,7 @@ section{padding-block:clamp(72px,11vw,140px)}
 .lp-plan .nm{font:600 15px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .lp-plan.pro .nm{color:var(--accent)}
 .lp-plan .pr{font:700 48px/1 var(--display);letter-spacing:-.03em;margin-top:14px;font-variant-numeric:tabular-nums}
+.lp-plan .pr s{font-size:.55em;color:var(--muted);font-weight:600;margin-right:10px;text-decoration-thickness:2px}
 .lp-plan .pr small{font:500 15px var(--text);color:var(--muted);letter-spacing:0;margin-left:6px}
 .lp-plan ul{list-style:none;padding:0;margin:24px 0 28px;display:grid;gap:11px;font-size:16px}
 .lp-plan li{display:flex;gap:10px;align-items:flex-start}
@@ -167,7 +168,9 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
 .clip .menubar{position:absolute;inset:0 0 auto;height:28px;background:rgba(255,255,255,.28);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;gap:22px;padding:0 16px;font-size:13px;color:#16201e;z-index:5}
 .clip .menubar b{font-weight:600}
 .clip .menubar .right{margin-left:auto;display:flex;gap:18px;align-items:center}
-.clip .fin-item{display:flex;align-items:center;gap:6px;font-weight:500}
+.clip .fin-item{display:flex;align-items:center;gap:5px;font-weight:500}
+.clip .pill{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.5;white-space:nowrap;background:rgba(0,0,0,.12);color:rgba(22,32,30,.7);transition:background .25s,color .25s,box-shadow .25s}
+.clip .pill.sel{background:rgba(201,122,30,.85);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .clip .fin-glyph{width:14px;height:11px;display:grid;grid-template-columns:7fr 5fr;grid-template-rows:1fr 1fr;gap:1.5px}
 .clip .fin-glyph i{background:#16201e;border-radius:1px}
 .clip .fin-glyph i:first-child{grid-row:span 2}
@@ -218,11 +221,52 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
 .clip .ico.i4{background:linear-gradient(160deg,oklch(0.86 0.13 95),oklch(0.74 0.14 85));color:#4a3b10}
 .clip .veil{position:absolute;inset:0;background:rgba(8,14,13,.42);opacity:0;transition:opacity .25s ease;z-index:20}
 .clip .veil.on{opacity:1}
-.clip .hud{position:absolute;left:220px;top:125px;width:1000px;height:650px;border-radius:20px;z-index:21;color:var(--hud-fg);
-  background:rgba(238,238,240,.82);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);
-  box-shadow:0 40px 90px -25px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.7),0 0 0 .5px rgba(0,0,0,.15);
+.clip .hud{position:absolute;left:230px;top:55px;width:980px;height:790px;border-radius:22px;z-index:21;color:#e8e8eb;
+  background:rgba(28,30,33,.92);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);
+  box-shadow:0 40px 90px -25px rgba(0,0,0,.8),inset 0 0 0 .5px rgba(255,255,255,.1),0 0 0 .5px rgba(0,0,0,.4);
   opacity:0;transform:scale(.95);transition:opacity .25s ease,transform .25s cubic-bezier(.2,.9,.3,1.15)}
 .clip .hud.on{opacity:1;transform:scale(1)}
+.clip .hud>*{position:absolute}
+.clip .hv-title{left:36px;top:24px;font:700 30px/1.2 var(--sys);letter-spacing:-.01em}
+.clip .hv-title span{color:#8a8d91}
+.clip .hv-mon{top:82px;width:250px;height:150px;box-sizing:border-box;border-radius:16px;background:#2a2c30;box-shadow:inset 0 0 0 1.5px #3c3e42;padding:12px 16px}
+.clip .hv-mon.sel{background:#3a3020;box-shadow:inset 0 0 0 3px #c97a1e}
+.clip .hv-mon .k{font:500 13px var(--sys);color:#8a8d91}
+.clip .hv-mon .mm{position:relative;height:72px;margin-top:6px}
+.clip .hv-mon .mm i{position:absolute;border-radius:3px;transition:all .45s cubic-bezier(.3,.8,.3,1)}
+.clip .hv-mon .nm{text-align:center;font:600 18px var(--sys);margin-top:8px}
+.clip .hv-mon:not(.sel) .nm{font-weight:500;color:#8a8d91}
+.clip .hv-stand{top:240px;width:80px;height:7px;border-radius:4px;background:#4a4c50}
+.clip .hv-lbl{top:262px;font:600 15px var(--sys);letter-spacing:.09em;color:#e8e8eb;display:flex;justify-content:space-between}
+.clip .hv-lbl span{font-weight:400;letter-spacing:0;color:#8a8d91;margin-left:6px}
+.clip .hv-board{left:36px;top:296px;width:600px;height:320px;border-radius:18px;background:#222426;box-shadow:inset 0 0 0 1.5px #3c3e42}
+.clip .hv-tile{position:absolute;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 14px;box-sizing:border-box;text-align:center;
+  transition:left .45s cubic-bezier(.3,.8,.3,1),top .45s cubic-bezier(.3,.8,.3,1),width .45s cubic-bezier(.3,.8,.3,1),height .45s cubic-bezier(.3,.8,.3,1),transform .18s ease,box-shadow .18s ease}
+.clip .hv-tile .ico{width:44px;height:44px;font-size:14px}
+.clip .hv-tile .tt{font:600 15px/1.25 var(--sys);color:#e8e8eb;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip .hv-tile .n{position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 11.5px var(--sys);color:#fff}
+.clip .hv-tile .x{position:absolute;right:10px;top:10px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.4);display:grid;place-items:center;font-size:15px;color:#9a9da1}
+.clip .hv-tile.lift{transform:scale(1.04);box-shadow:0 24px 40px -14px rgba(0,0,0,.45);z-index:3;transition:left .9s cubic-bezier(.45,.05,.25,1),top .9s cubic-bezier(.45,.05,.25,1),width .9s cubic-bezier(.45,.05,.25,1),height .9s cubic-bezier(.45,.05,.25,1),transform .18s ease,box-shadow .18s ease}
+.clip .hv-tile.drop{box-shadow:inset 0 0 0 3px #c97a1e}
+.clip .hv-albl{left:664px;width:280px}
+.clip .hv-blbl{left:36px}
+.clip .hv-thumbs{left:664px;top:296px;width:280px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.clip .hv-th{position:relative;height:48px;border-radius:10px;background:#2a2c30;box-shadow:inset 0 0 0 1.5px #3c3e42;transition:box-shadow .2s,background .2s}
+.clip .hv-th.sel{background:#3a3020;box-shadow:inset 0 0 0 3px #c97a1e}
+.clip .hv-th i{position:absolute;border-radius:3px}
+.clip .hv-sep{left:36px;right:36px;height:1px;background:rgba(255,255,255,.1)}
+.clip .hv-add{left:36px;top:656px;font:600 15px var(--sys);letter-spacing:.09em;color:#e8e8eb}
+.clip .hv-empty{left:36px;top:690px;font:400 16px var(--sys);color:#8a8d91}
+.clip .hv-foot{left:36px;top:740px;display:flex;align-items:center;gap:16px;font:400 15px var(--sys);color:#8a8d91}
+.clip .hv-foot span{display:flex;align-items:center;gap:8px}
+.clip .hv-foot kbd,.clip .hv-up kbd{font:500 13px var(--sys);color:#e8e8eb;min-width:36px;height:28px;padding:0 8px;box-sizing:border-box;display:grid;place-items:center;border-radius:7px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.clip .hv-btns{right:36px;top:732px;display:flex;gap:10px}
+.clip .hv-btns>*{position:static!important}
+.clip .hv-up{height:44px;padding:0 10px 0 20px;border-radius:11px;display:flex;align-items:center;gap:18px;font:600 17px var(--sys);color:#e9a040;background:rgba(201,122,30,.15);box-shadow:inset 0 0 0 1px rgba(201,122,30,.4);transition:transform .15s}
+.clip .hv-up kbd{background:rgba(201,122,30,.2);box-shadow:none;color:#e9a040}
+.clip .hv-up.press{transform:scale(.96)}
+.clip .hv-new{height:44px;padding:0 18px;border-radius:11px;display:flex;align-items:center;font:500 17px var(--sys);color:#e8e8eb;background:#3a3c40;box-shadow:inset 0 0 0 1px #4a4c50}
+
 .clip .hud>.a{position:absolute;left:36px;right:36px}
 .clip .mon{top:30px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--hud-muted)}
 .clip .mon svg{width:18px;height:16px}
@@ -308,10 +352,30 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
 .clip .mdot{width:7px;height:7px;border-radius:50%;background:var(--w2)}
 .clip .mi.hl{background:var(--sel-blue);color:#fff}
 .clip .mi.hl .sc{color:rgba(255,255,255,.8)}
+.clip .menu{width:300px}
+.clip .mi.lay{height:auto;padding:4px 10px;align-items:flex-start}
+.clip .mi.lay .sc{margin-top:2px}
+.clip .mi .ms{font-size:11.5px;color:#7a7f84;display:flex;align-items:center;gap:5px;margin-top:1px}
+.clip .mi.hl .ms{color:rgba(255,255,255,.85)}
+.clip .mon-i{width:11px;height:8px;border-radius:1.5px;border:1.3px solid currentColor;box-sizing:border-box;display:inline-block}
 .clip .msep{height:1px;margin:5px 10px;background:rgba(0,0,0,.1)}
 .clip .toast{position:absolute;left:50%;top:420px;transform:translate(-50%,6px);z-index:32;opacity:0;transition:opacity .25s,transform .25s;
   padding:14px 26px;border-radius:14px;background:rgba(20,26,25,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;font-size:17px;font-weight:500;white-space:nowrap;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
 .clip .toast.on{opacity:1;transform:translate(-50%,0)}
+.clip .editor.light{background:#fbfbfa;color:#2b3236}
+.clip .editor.light .bar{background:#eeeeec;color:#2b3236}
+.clip .editor.light .ed .ln{color:#a7adb1}
+.clip .editor.light .k{color:#b5572a}.clip .editor.light .s{color:#3f8a2e}.clip .editor.light .f{color:#2f6db5}.clip .editor.light .c{color:#8c969b}
+.clip .kv-dim{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:12;opacity:0;transition:opacity .12s ease}
+.clip .kv-dim.on{opacity:1}
+.clip .kv-dest{position:absolute;z-index:13;border-radius:10px;background:rgba(240,138,36,.28);box-shadow:inset 0 0 0 3px #f08a24;opacity:0;
+  transition:left .18s ease-in-out,top .18s ease-in-out,width .18s ease-in-out,height .18s ease-in-out,opacity .12s ease}
+.clip .kv-dest.on{opacity:1}
+.clip .kv-dest .lbl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font:600 22px var(--sys);white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.35);opacity:0;transition:opacity .12s}
+.clip .kv-dest.lb .lbl{opacity:1}
+.clip .win.kv-focus{box-shadow:0 0 0 4px #f08a24,0 0 20px rgba(240,138,36,.5);z-index:14!important}
+.clip .kv-arrow{position:absolute;z-index:15;opacity:0;transition:opacity .2s ease,left .25s ease-in-out,top .25s ease-in-out}
+.clip .kv-arrow.on{opacity:1}
 .clip .win.float{box-shadow:0 40px 80px -20px rgba(0,0,0,.65),0 0 0 2px var(--w3)}
 .clip .duo{position:absolute;inset:0;z-index:2}
 .clip .mon2{position:absolute}
@@ -364,7 +428,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     <div class="lp-in">
       <div class="lp-eyebrow" data-i="hero.eyebrow">Window tiling for macOS 14+</div>
       <h1 class="lp-h1" data-i="hero.title" data-html>Perfect layouts.<br>First try.</h1>
-      <p class="lp-lead" data-i="hero.lead">Finestry arranges your windows into exact layouts with the same gap everywhere, remembers where each one goes, and saves them as scenes you bring back with one shortcut.</p>
+      <p class="lp-lead" data-i="hero.lead">Finestry tiles your windows with the same gap everywhere. Save your favourite arrangements as layouts and bring them back with one shortcut.</p>
       <div class="lp-cta">
         <a class="lp-btn" href="#download" data-i="cta.download">Coming soon</a>
         <a class="lp-btn ghost" href="#features" data-i="cta.see">See it in action</a>
@@ -375,7 +439,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     <div class="stage" data-id="stage">
       <div class="menubar">
         <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
       </div>
 
       <div class="win editor" data-id="w1">
@@ -426,7 +490,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
         <div class="body"><div class="nt">
           <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
+          <div class="row"><span class="cb on"></span>Layouts per monitor</div>
           <div class="row"><span class="cb on"></span>Crash reports</div>
           <div class="row"><span class="cb"></span>Landing page video</div>
         </div></div>
@@ -440,44 +504,29 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
       <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
 
       <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
+      <div class="hud" data-id="hud"></div>
 
       <div class="keys" data-id="keys"></div>
       <div class="ring" data-id="ring"></div>
       <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
       <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
         <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
         <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
         <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
       </div>
       <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
       <div class="toast" data-id="toast"></div>
       <div class="duo" data-id="duo" hidden>
         <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
           <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
           </div></div>
           <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
@@ -485,7 +534,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         </div>
         <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
           <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
           </div></div>
           <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
@@ -496,12 +545,12 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     </div>
   </div>
 </div></div>
-      <div class="lp-spec"><span><kbd class="lp-k">⌥A</kbd><span data-i="spec.hud">opens the HUD</span></span><span data-i="spec.gap">Gaps you choose, identical everywhere</span><span data-i="spec.max">Up to 4 windows per layout</span></div>
+      <div class="lp-spec"><span><kbd class="lp-k">⌥A</kbd><span data-i="spec.hud">opens the HUD</span></span><span data-i="spec.gap">Gaps you choose, identical everywhere</span></div>
     </div>
   </section>
 
   <section class="lp-motto">
-    <div class="lp-in lp-rv"><p class="lp-big" data-i="motto">Every pixel put to work. Your windows move like pieces on a <em>magnetic board</em>.</p></div>
+    <div class="lp-in lp-rv"><p class="lp-big" data-i="motto">Not a single pixel wasted.</p></div>
   </section>
 
   <section id="features">
@@ -511,520 +560,12 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         <h2 class="lp-h2" data-i="feat.title">Everything in its place.</h2>
       </div>
       <div class="lp-feats">
-        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="7">
-  <div class="clipwrap" data-id="wrap">
-    <div class="stage" data-id="stage">
-      <div class="menubar">
-        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
-      </div>
-
-      <div class="win editor" data-id="w1">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
-        <div class="body"><div class="ed">
-          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35</div>
-          <div class="code">
-<span class="k">import</span> AppKit<br><br>
-<span class="c">// One solver for every path</span><br>
-<span class="k">struct</span> <span class="f">Board</span> {<br>
-&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>
-&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>
-}<br><br>
-<span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>
-&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>
-&nbsp;&nbsp;<span class="k">let</span> board = <span class="f">reconcile</span>(sizes, screen)<br>
-&nbsp;&nbsp;<span class="k">return</span> board.<span class="f">snappedToGrid</span>()<br>
-}<br><br>
-<span class="c">// Quantized apps snap to anchor + n × step</span><br>
-<span class="k">func</span> <span class="f">gridSnapDown</span>(_ v: CGFloat,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;anchor: CGFloat, step: CGFloat) -&gt; CGFloat {<br>
-&nbsp;&nbsp;anchor + ((v - anchor) / step).<span class="f">rounded</span>(.down) * step<br>
-}
-          </div>
-        </div></div>
-      </div>
-
-      <div class="win term" data-id="w2">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
-        <div class="body"><div class="tm">
-          <span class="p">~/finestry ❯</span> swift build<br>Compiling Finestry TilingEngine.swift<br>
-          <span class="ok">Build complete! (2.31s)</span><br><span class="p">~/finestry ❯</span> swift test<br>
-          <span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍
-        </div></div>
-      </div>
-
-      <div class="win browser" data-id="w3">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
-        <div class="url">finestry.app</div>
-        <div class="body"><div class="bpage">
-          <div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div>
-          <div class="bc"><i style="background:var(--w1);opacity:.35"></i><i style="background:var(--w2);opacity:.35"></i><i style="background:var(--w3);opacity:.35"></i></div>
-        </div></div>
-      </div>
-
-      <div class="win notes" data-id="w4">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
-        <div class="body"><div class="nt">
-          <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
-          <div class="row"><span class="cb on"></span>Crash reports</div>
-          <div class="row"><span class="cb"></span>Landing page video</div>
-        </div></div>
-      </div>
-
-      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
-      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
-      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
-      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
-
-      <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
-
-      <div class="keys" data-id="keys"></div>
-      <div class="ring" data-id="ring"></div>
-      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-      <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
-        <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
-        <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
-        <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
-      </div>
-      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
-      <div class="toast" data-id="toast"></div>
-      <div class="duo" data-id="duo" hidden>
-        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
-          <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
-          </div></div>
-          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
-          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
-        </div>
-        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
-          <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
-          </div></div>
-          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
-          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
-        </div>
-      </div>
-      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
-    </div>
-  </div>
-</div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f7.t">Auto-tiling</h3><p class="lp-p" data-i="f7.p">Open a second window and Finestry splits the screen between the two, with no shortcut and no menu. Close one and the other takes the whole screen back.</p></div></div>
-        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="2">
-  <div class="clipwrap" data-id="wrap">
-    <div class="stage" data-id="stage">
-      <div class="menubar">
-        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
-      </div>
-
-      <div class="win editor" data-id="w1">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
-        <div class="body"><div class="ed">
-          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35</div>
-          <div class="code">
-<span class="k">import</span> AppKit<br><br>
-<span class="c">// One solver for every path</span><br>
-<span class="k">struct</span> <span class="f">Board</span> {<br>
-&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>
-&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>
-}<br><br>
-<span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>
-&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>
-&nbsp;&nbsp;<span class="k">let</span> board = <span class="f">reconcile</span>(sizes, screen)<br>
-&nbsp;&nbsp;<span class="k">return</span> board.<span class="f">snappedToGrid</span>()<br>
-}<br><br>
-<span class="c">// Quantized apps snap to anchor + n × step</span><br>
-<span class="k">func</span> <span class="f">gridSnapDown</span>(_ v: CGFloat,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;anchor: CGFloat, step: CGFloat) -&gt; CGFloat {<br>
-&nbsp;&nbsp;anchor + ((v - anchor) / step).<span class="f">rounded</span>(.down) * step<br>
-}
-          </div>
-        </div></div>
-      </div>
-
-      <div class="win term" data-id="w2">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
-        <div class="body"><div class="tm">
-          <span class="p">~/finestry ❯</span> swift build<br>Compiling Finestry TilingEngine.swift<br>
-          <span class="ok">Build complete! (2.31s)</span><br><span class="p">~/finestry ❯</span> swift test<br>
-          <span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍
-        </div></div>
-      </div>
-
-      <div class="win browser" data-id="w3">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
-        <div class="url">finestry.app</div>
-        <div class="body"><div class="bpage">
-          <div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div>
-          <div class="bc"><i style="background:var(--w1);opacity:.35"></i><i style="background:var(--w2);opacity:.35"></i><i style="background:var(--w3);opacity:.35"></i></div>
-        </div></div>
-      </div>
-
-      <div class="win notes" data-id="w4">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
-        <div class="body"><div class="nt">
-          <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
-          <div class="row"><span class="cb on"></span>Crash reports</div>
-          <div class="row"><span class="cb"></span>Landing page video</div>
-        </div></div>
-      </div>
-
-      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
-      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
-      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
-      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
-
-      <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
-
-      <div class="keys" data-id="keys"></div>
-      <div class="ring" data-id="ring"></div>
-      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-      <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
-        <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
-        <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
-        <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
-      </div>
-      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
-      <div class="toast" data-id="toast"></div>
-      <div class="duo" data-id="duo" hidden>
-        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
-          <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
-          </div></div>
-          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
-          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
-        </div>
-        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
-          <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
-          </div></div>
-          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
-          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
-        </div>
-      </div>
-      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
-    </div>
-  </div>
-</div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f2.t">Drag to reorder</h3><p class="lp-p" data-i="f2.p">Open the HUD and drag any window card, the master included, to a new slot. Every window moves to its new place in one go.</p><kbd class="lp-k">⌥A</kbd></div></div>
-        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="3">
-  <div class="clipwrap" data-id="wrap">
-    <div class="stage" data-id="stage">
-      <div class="menubar">
-        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
-      </div>
-
-      <div class="win editor" data-id="w1">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
-        <div class="body"><div class="ed">
-          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35</div>
-          <div class="code">
-<span class="k">import</span> AppKit<br><br>
-<span class="c">// One solver for every path</span><br>
-<span class="k">struct</span> <span class="f">Board</span> {<br>
-&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>
-&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>
-}<br><br>
-<span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>
-&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>
-&nbsp;&nbsp;<span class="k">let</span> board = <span class="f">reconcile</span>(sizes, screen)<br>
-&nbsp;&nbsp;<span class="k">return</span> board.<span class="f">snappedToGrid</span>()<br>
-}<br><br>
-<span class="c">// Quantized apps snap to anchor + n × step</span><br>
-<span class="k">func</span> <span class="f">gridSnapDown</span>(_ v: CGFloat,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;anchor: CGFloat, step: CGFloat) -&gt; CGFloat {<br>
-&nbsp;&nbsp;anchor + ((v - anchor) / step).<span class="f">rounded</span>(.down) * step<br>
-}
-          </div>
-        </div></div>
-      </div>
-
-      <div class="win term" data-id="w2">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
-        <div class="body"><div class="tm">
-          <span class="p">~/finestry ❯</span> swift build<br>Compiling Finestry TilingEngine.swift<br>
-          <span class="ok">Build complete! (2.31s)</span><br><span class="p">~/finestry ❯</span> swift test<br>
-          <span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍
-        </div></div>
-      </div>
-
-      <div class="win browser" data-id="w3">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
-        <div class="url">finestry.app</div>
-        <div class="body"><div class="bpage">
-          <div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div>
-          <div class="bc"><i style="background:var(--w1);opacity:.35"></i><i style="background:var(--w2);opacity:.35"></i><i style="background:var(--w3);opacity:.35"></i></div>
-        </div></div>
-      </div>
-
-      <div class="win notes" data-id="w4">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
-        <div class="body"><div class="nt">
-          <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
-          <div class="row"><span class="cb on"></span>Crash reports</div>
-          <div class="row"><span class="cb"></span>Landing page video</div>
-        </div></div>
-      </div>
-
-      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
-      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
-      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
-      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
-
-      <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
-
-      <div class="keys" data-id="keys"></div>
-      <div class="ring" data-id="ring"></div>
-      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-      <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
-        <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
-        <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
-        <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
-      </div>
-      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
-      <div class="toast" data-id="toast"></div>
-      <div class="duo" data-id="duo" hidden>
-        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
-          <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
-          </div></div>
-          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
-          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
-        </div>
-        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
-          <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
-          </div></div>
-          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
-          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
-        </div>
-      </div>
-      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
-    </div>
-  </div>
-</div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f3.t">Magnetic resize</h3><p class="lp-p" data-i="f3.p">Drag the edge between two windows. When you let go, the neighbours adjust to fill the space and keep the gap exact, never below each app's minimum.</p></div></div>
-        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="8">
-  <div class="clipwrap" data-id="wrap">
-    <div class="stage" data-id="stage">
-      <div class="menubar">
-        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
-      </div>
-
-      <div class="win editor" data-id="w1">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
-        <div class="body"><div class="ed">
-          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35</div>
-          <div class="code">
-<span class="k">import</span> AppKit<br><br>
-<span class="c">// One solver for every path</span><br>
-<span class="k">struct</span> <span class="f">Board</span> {<br>
-&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>
-&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>
-}<br><br>
-<span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>
-&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>
-&nbsp;&nbsp;<span class="k">let</span> board = <span class="f">reconcile</span>(sizes, screen)<br>
-&nbsp;&nbsp;<span class="k">return</span> board.<span class="f">snappedToGrid</span>()<br>
-}<br><br>
-<span class="c">// Quantized apps snap to anchor + n × step</span><br>
-<span class="k">func</span> <span class="f">gridSnapDown</span>(_ v: CGFloat,<br>
-&nbsp;&nbsp;&nbsp;&nbsp;anchor: CGFloat, step: CGFloat) -&gt; CGFloat {<br>
-&nbsp;&nbsp;anchor + ((v - anchor) / step).<span class="f">rounded</span>(.down) * step<br>
-}
-          </div>
-        </div></div>
-      </div>
-
-      <div class="win term" data-id="w2">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
-        <div class="body"><div class="tm">
-          <span class="p">~/finestry ❯</span> swift build<br>Compiling Finestry TilingEngine.swift<br>
-          <span class="ok">Build complete! (2.31s)</span><br><span class="p">~/finestry ❯</span> swift test<br>
-          <span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍
-        </div></div>
-      </div>
-
-      <div class="win browser" data-id="w3">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
-        <div class="url">finestry.app</div>
-        <div class="body"><div class="bpage">
-          <div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div>
-          <div class="bc"><i style="background:var(--w1);opacity:.35"></i><i style="background:var(--w2);opacity:.35"></i><i style="background:var(--w3);opacity:.35"></i></div>
-        </div></div>
-      </div>
-
-      <div class="win notes" data-id="w4">
-        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
-        <div class="body"><div class="nt">
-          <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
-          <div class="row"><span class="cb on"></span>Crash reports</div>
-          <div class="row"><span class="cb"></span>Landing page video</div>
-        </div></div>
-      </div>
-
-      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
-      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
-      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
-      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
-      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
-
-      <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
-
-      <div class="keys" data-id="keys"></div>
-      <div class="ring" data-id="ring"></div>
-      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
-      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
-      <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
-        <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
-        <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
-        <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
-      </div>
-      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
-      <div class="toast" data-id="toast"></div>
-      <div class="duo" data-id="duo" hidden>
-        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
-          <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
-          </div></div>
-          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
-          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
-        </div>
-        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
-          <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
-            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
-          </div></div>
-          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
-          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
-        </div>
-      </div>
-      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
-    </div>
-  </div>
-</div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f8.t">It remembers where everything goes</h3><p class="lp-p" data-i="f8.p">Minimize a window and the rest fill the space. Bring it back and it returns to the exact slot it left. Finestry remembers your arrangements, even after a restart.</p></div></div>
         <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="4">
   <div class="clipwrap" data-id="wrap">
     <div class="stage" data-id="stage">
       <div class="menubar">
         <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
       </div>
 
       <div class="win editor" data-id="w1">
@@ -1075,7 +616,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
         <div class="body"><div class="nt">
           <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
+          <div class="row"><span class="cb on"></span>Layouts per monitor</div>
           <div class="row"><span class="cb on"></span>Crash reports</div>
           <div class="row"><span class="cb"></span>Landing page video</div>
         </div></div>
@@ -1089,44 +630,29 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
       <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
 
       <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
+      <div class="hud" data-id="hud"></div>
 
       <div class="keys" data-id="keys"></div>
       <div class="ring" data-id="ring"></div>
       <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
       <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
         <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
         <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
         <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
       </div>
       <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
       <div class="toast" data-id="toast"></div>
       <div class="duo" data-id="duo" hidden>
         <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
           <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
           </div></div>
           <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
@@ -1134,7 +660,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         </div>
         <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
           <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
           </div></div>
           <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
@@ -1145,13 +671,13 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     </div>
   </div>
 </div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f4.t">Scenes</h3><p class="lp-p" data-i="f4.p">Save a layout as a named scene, like Development or Meetings. Finestry marks it when something changes and restores it from the menu bar or a shortcut.</p><kbd class="lp-k">⌥S</kbd></div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f4.t">Layouts</h3><p class="lp-p" data-i="f4.p">Save your window arrangement as a named layout — Development, Meetings, Design — with every size you tuned by hand. Switch between them from the menu bar pills or with a shortcut, and the whole screen rearranges in one go.</p><kbd class="lp-k">⌥S</kbd></div></div>
         <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="5">
   <div class="clipwrap" data-id="wrap">
     <div class="stage" data-id="stage">
       <div class="menubar">
         <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
       </div>
 
       <div class="win editor" data-id="w1">
@@ -1202,7 +728,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
         <div class="body"><div class="nt">
           <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
+          <div class="row"><span class="cb on"></span>Layouts per monitor</div>
           <div class="row"><span class="cb on"></span>Crash reports</div>
           <div class="row"><span class="cb"></span>Landing page video</div>
         </div></div>
@@ -1216,44 +742,29 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
       <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
 
       <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
+      <div class="hud" data-id="hud"></div>
 
       <div class="keys" data-id="keys"></div>
       <div class="ring" data-id="ring"></div>
       <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
       <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
         <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
         <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
         <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
       </div>
       <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
       <div class="toast" data-id="toast"></div>
       <div class="duo" data-id="duo" hidden>
         <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
           <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
           </div></div>
           <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
@@ -1261,7 +772,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         </div>
         <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
           <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
           </div></div>
           <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
@@ -1272,13 +783,431 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     </div>
   </div>
 </div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f5.t">Every display at once</h3><p class="lp-p" data-i="f5.p">A scene remembers each monitor. Restore it and every display falls into place together, on the right desktop.</p></div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f5.t">Multi-monitor</h3><p class="lp-p" data-i="f5.p">A layout spans every display you have. Apply it and all monitors fall into place at once, each window on the right desktop.</p></div></div>
+        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="3">
+  <div class="clipwrap" data-id="wrap">
+    <div class="stage" data-id="stage">
+      <div class="menubar">
+        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
+      </div>
+
+      <div class="win editor" data-id="w1">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
+        <div class="body"><div class="ed">
+          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35</div>
+          <div class="code">
+<span class="k">import</span> AppKit<br><br>
+<span class="c">// One solver for every path</span><br>
+<span class="k">struct</span> <span class="f">Board</span> {<br>
+&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>
+&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>
+}<br><br>
+<span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>
+&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>
+&nbsp;&nbsp;<span class="k">let</span> board = <span class="f">reconcile</span>(sizes, screen)<br>
+&nbsp;&nbsp;<span class="k">return</span> board.<span class="f">snappedToGrid</span>()<br>
+}<br><br>
+<span class="c">// Quantized apps snap to anchor + n × step</span><br>
+<span class="k">func</span> <span class="f">gridSnapDown</span>(_ v: CGFloat,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;anchor: CGFloat, step: CGFloat) -&gt; CGFloat {<br>
+&nbsp;&nbsp;anchor + ((v - anchor) / step).<span class="f">rounded</span>(.down) * step<br>
+}
+          </div>
+        </div></div>
+      </div>
+
+      <div class="win term" data-id="w2">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
+        <div class="body"><div class="tm">
+          <span class="p">~/finestry ❯</span> swift build<br>Compiling Finestry TilingEngine.swift<br>
+          <span class="ok">Build complete! (2.31s)</span><br><span class="p">~/finestry ❯</span> swift test<br>
+          <span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍
+        </div></div>
+      </div>
+
+      <div class="win browser" data-id="w3">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
+        <div class="url">finestry.app</div>
+        <div class="body"><div class="bpage">
+          <div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div>
+          <div class="bc"><i style="background:var(--w1);opacity:.35"></i><i style="background:var(--w2);opacity:.35"></i><i style="background:var(--w3);opacity:.35"></i></div>
+        </div></div>
+      </div>
+
+      <div class="win notes" data-id="w4">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
+        <div class="body"><div class="nt">
+          <h4>Beta checklist</h4>
+          <div class="row"><span class="cb on"></span>Layouts per monitor</div>
+          <div class="row"><span class="cb on"></span>Crash reports</div>
+          <div class="row"><span class="cb"></span>Landing page video</div>
+        </div></div>
+      </div>
+
+      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
+      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
+      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
+      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
+
+      <div class="veil" data-id="veil"></div>
+      <div class="hud" data-id="hud"></div>
+
+      <div class="keys" data-id="keys"></div>
+      <div class="ring" data-id="ring"></div>
+      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="menu" data-id="menu">
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
+        <div class="msep"></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
+        <div class="msep"></div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
+        <div class="msep"></div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
+      </div>
+      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
+      <div class="toast" data-id="toast"></div>
+      <div class="duo" data-id="duo" hidden>
+        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
+          <div class="bez" style="height:520px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
+          </div></div>
+          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
+          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
+        </div>
+        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
+          <div class="bez" style="height:300px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
+          </div></div>
+          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
+          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
+        </div>
+      </div>
+      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
+    </div>
+  </div>
+</div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f3.t">Magnetic resize</h3><p class="lp-p" data-i="f3.p">Resize one window and the neighbours reshape to fill the gap, like pieces on a magnetic board. The layout moulds itself to your needs without breaking apart.</p></div></div>
+        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="7">
+  <div class="clipwrap" data-id="wrap">
+    <div class="stage" data-id="stage">
+      <div class="menubar">
+        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
+      </div>
+
+      <div class="win editor" data-id="w1">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
+        <div class="body"><div class="ed">
+          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35</div>
+          <div class="code">
+<span class="k">import</span> AppKit<br><br>
+<span class="c">// One solver for every path</span><br>
+<span class="k">struct</span> <span class="f">Board</span> {<br>
+&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>
+&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>
+}<br><br>
+<span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>
+&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>
+&nbsp;&nbsp;<span class="k">let</span> board = <span class="f">reconcile</span>(sizes, screen)<br>
+&nbsp;&nbsp;<span class="k">return</span> board.<span class="f">snappedToGrid</span>()<br>
+}<br><br>
+<span class="c">// Quantized apps snap to anchor + n × step</span><br>
+<span class="k">func</span> <span class="f">gridSnapDown</span>(_ v: CGFloat,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;anchor: CGFloat, step: CGFloat) -&gt; CGFloat {<br>
+&nbsp;&nbsp;anchor + ((v - anchor) / step).<span class="f">rounded</span>(.down) * step<br>
+}
+          </div>
+        </div></div>
+      </div>
+
+      <div class="win term" data-id="w2">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
+        <div class="body"><div class="tm">
+          <span class="p">~/finestry ❯</span> swift build<br>Compiling Finestry TilingEngine.swift<br>
+          <span class="ok">Build complete! (2.31s)</span><br><span class="p">~/finestry ❯</span> swift test<br>
+          <span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍
+        </div></div>
+      </div>
+
+      <div class="win browser" data-id="w3">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
+        <div class="url">finestry.app</div>
+        <div class="body"><div class="bpage">
+          <div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div>
+          <div class="bc"><i style="background:var(--w1);opacity:.35"></i><i style="background:var(--w2);opacity:.35"></i><i style="background:var(--w3);opacity:.35"></i></div>
+        </div></div>
+      </div>
+
+      <div class="win notes" data-id="w4">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
+        <div class="body"><div class="nt">
+          <h4>Beta checklist</h4>
+          <div class="row"><span class="cb on"></span>Layouts per monitor</div>
+          <div class="row"><span class="cb on"></span>Crash reports</div>
+          <div class="row"><span class="cb"></span>Landing page video</div>
+        </div></div>
+      </div>
+
+      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
+      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
+      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
+      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
+
+      <div class="veil" data-id="veil"></div>
+      <div class="hud" data-id="hud"></div>
+
+      <div class="keys" data-id="keys"></div>
+      <div class="ring" data-id="ring"></div>
+      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="menu" data-id="menu">
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
+        <div class="msep"></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
+        <div class="msep"></div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
+        <div class="msep"></div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
+      </div>
+      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
+      <div class="toast" data-id="toast"></div>
+      <div class="duo" data-id="duo" hidden>
+        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
+          <div class="bez" style="height:520px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
+          </div></div>
+          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
+          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
+        </div>
+        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
+          <div class="bez" style="height:300px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
+          </div></div>
+          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
+          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
+        </div>
+      </div>
+      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
+    </div>
+  </div>
+</div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f7.t">Auto-tiling</h3><p class="lp-p" data-i="f7.p">Open a new window and it tiles itself, taking space from the focused window — like yabai, but automatic. Close one and the rest fill the gap. No shortcut, no menu.</p></div></div>
+        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="2">
+  <div class="clipwrap" data-id="wrap">
+    <div class="stage" data-id="stage">
+      <div class="menubar">
+        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
+      </div>
+
+      <div class="win editor" data-id="w1">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
+        <div class="body"><div class="ed">
+          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35</div>
+          <div class="code">
+<span class="k">import</span> AppKit<br><br>
+<span class="c">// One solver for every path</span><br>
+<span class="k">struct</span> <span class="f">Board</span> {<br>
+&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>
+&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>
+}<br><br>
+<span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>
+&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>
+&nbsp;&nbsp;<span class="k">let</span> board = <span class="f">reconcile</span>(sizes, screen)<br>
+&nbsp;&nbsp;<span class="k">return</span> board.<span class="f">snappedToGrid</span>()<br>
+}<br><br>
+<span class="c">// Quantized apps snap to anchor + n × step</span><br>
+<span class="k">func</span> <span class="f">gridSnapDown</span>(_ v: CGFloat,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;anchor: CGFloat, step: CGFloat) -&gt; CGFloat {<br>
+&nbsp;&nbsp;anchor + ((v - anchor) / step).<span class="f">rounded</span>(.down) * step<br>
+}
+          </div>
+        </div></div>
+      </div>
+
+      <div class="win term" data-id="w2">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
+        <div class="body"><div class="tm">
+          <span class="p">~/finestry ❯</span> swift build<br>Compiling Finestry TilingEngine.swift<br>
+          <span class="ok">Build complete! (2.31s)</span><br><span class="p">~/finestry ❯</span> swift test<br>
+          <span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍
+        </div></div>
+      </div>
+
+      <div class="win browser" data-id="w3">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
+        <div class="url">finestry.app</div>
+        <div class="body"><div class="bpage">
+          <div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div>
+          <div class="bc"><i style="background:var(--w1);opacity:.35"></i><i style="background:var(--w2);opacity:.35"></i><i style="background:var(--w3);opacity:.35"></i></div>
+        </div></div>
+      </div>
+
+      <div class="win notes" data-id="w4">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
+        <div class="body"><div class="nt">
+          <h4>Beta checklist</h4>
+          <div class="row"><span class="cb on"></span>Layouts per monitor</div>
+          <div class="row"><span class="cb on"></span>Crash reports</div>
+          <div class="row"><span class="cb"></span>Landing page video</div>
+        </div></div>
+      </div>
+
+      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
+      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
+      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
+      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
+
+      <div class="veil" data-id="veil"></div>
+      <div class="hud" data-id="hud"></div>
+
+      <div class="keys" data-id="keys"></div>
+      <div class="ring" data-id="ring"></div>
+      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="menu" data-id="menu">
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
+        <div class="msep"></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
+        <div class="msep"></div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
+        <div class="msep"></div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
+      </div>
+      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
+      <div class="toast" data-id="toast"></div>
+      <div class="duo" data-id="duo" hidden>
+        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
+          <div class="bez" style="height:520px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
+          </div></div>
+          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
+          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
+        </div>
+        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
+          <div class="bez" style="height:300px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
+          </div></div>
+          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
+          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
+        </div>
+      </div>
+      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
+    </div>
+  </div>
+</div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f2.t">Reorder with the HUD</h3><p class="lp-p" data-i="f2.p">Open the HUD to see the whole layout at a glance. Drag one window onto another to swap them. Press Return and every window moves to its new place in one go.</p><kbd class="lp-k">⌥A</kbd></div></div>
+        <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="8">
+  <div class="clipwrap" data-id="wrap">
+    <div class="stage" data-id="stage">
+      <div class="menubar">
+        <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
+      </div>
+
+      <div class="win editor" data-id="w1">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">TilingEngine.swift — Editor</span></div>
+        <div class="body"><div class="ed">
+          <div class="ln">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20</div>
+          <div class="code"><span class="k">import</span> AppKit<br><br><span class="k">struct</span> <span class="f">Board</span> {<br>&nbsp;&nbsp;<span class="k">let</span> gap: CGFloat = <span class="s">12</span><br>&nbsp;&nbsp;<span class="k">var</span> frames: [CGRect]<br>}<br><br><span class="k">func</span> <span class="f">solveLayout</span>(_ windows: [Window],<br>&nbsp;&nbsp;&nbsp;&nbsp;in screen: CGRect) -&gt; Board {<br>&nbsp;&nbsp;<span class="k">let</span> sizes = <span class="f">probe</span>(windows)<br>&nbsp;&nbsp;<span class="k">return</span> <span class="f">reconcile</span>(sizes, screen)<br>}</div>
+        </div></div>
+      </div>
+
+      <div class="win term" data-id="w2">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">finestry — zsh</span></div>
+        <div class="body"><div class="tm"><span class="p">~/finestry ❯</span> swift test<br><span class="ok">Executed 150 tests, with 0 failures</span><br><span class="p">~/finestry ❯</span> ▍</div></div>
+      </div>
+
+      <div class="win browser" data-id="w3">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Browser</span></div>
+        <div class="url">finestry.app</div>
+        <div class="body"><div class="bpage"><div class="h"></div><div class="l" style="width:88%"></div><div class="l" style="width:74%"></div></div></div>
+      </div>
+
+      <div class="win notes" data-id="w4">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
+        <div class="body"><div class="nt"><h4>Beta checklist</h4><div class="row"><span class="cb on"></span>Layouts per monitor</div><div class="row"><span class="cb on"></span>Crash reports</div><div class="row"><span class="cb"></span>Landing page video</div></div></div>
+      </div>
+
+      <div class="gline" data-id="gl1" style="left:772px;top:420px;width:12px;height:2px"></div>
+      <div class="gap" data-id="g1" style="left:752px;top:432px">12 px</div>
+      <div class="gline" data-id="gl2" style="left:1105px;top:314px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g2" style="left:1116px;top:311px">12 px</div>
+      <div class="gline" data-id="gl3" style="left:1105px;top:601px;width:2px;height:12px"></div>
+      <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
+
+      <div class="veil" data-id="veil"></div>
+      <div class="hud" data-id="hud"></div>
+
+      <div class="keys" data-id="keys"></div>
+      <div class="ring" data-id="ring"></div>
+      <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+      <div class="menu" data-id="menu">
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
+        <div class="msep"></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
+        <div class="msep"></div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
+        <div class="msep"></div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
+      </div>
+      <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
+      <div class="toast" data-id="toast"></div>
+      <div class="duo" data-id="duo" hidden>
+        <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
+          <div class="bez" style="height:520px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
+          </div></div>
+          <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
+          <div class="mlabel" style="top:596px">MAIN DISPLAY</div>
+        </div>
+        <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
+          <div class="bez" style="height:300px"><div class="scr">
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
+            <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
+          </div></div>
+          <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
+          <div class="mlabel" style="top:486px">SECONDARY DISPLAY</div>
+        </div>
+      </div>
+      <div class="tag" data-id="tag"><div class="big" data-id="tagBig"></div><div class="small" data-id="tagSmall"></div></div>
+    </div>
+  </div>
+</div></div>
+          <div class="lp-ftext"><h3 class="lp-h3" data-i="f8.t">Move it with the keyboard</h3><p class="lp-p" data-i="f8.p">Hold ⌃⌥ and the slot of the window in focus lights up. Each arrow moves it one slot further, and when you let go every window jumps to its new place. Sizes stay exactly as they were.</p><kbd class="lp-k">⌃⌥ + ← ↑ ↓ →</kbd></div></div>
         <div class="lp-feat"><div class="lp-clipbox"><div class="clip" data-clip="6">
   <div class="clipwrap" data-id="wrap">
     <div class="stage" data-id="stage">
       <div class="menubar">
         <b></b><b>Editor</b><span>File</span><span>Edit</span><span>View</span><span>Window</span>
-        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span data-id="scn">Development</span></span><span>Thu 22 Oct  10:47</span></div>
+        <div class="right"><span class="fin-item" data-id="fin"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="pill" data-id="pOther">Perso</span><span class="pill sel" data-id="pDev">✓ Development</span></span><span>Thu 22 Oct  10:47</span></div>
       </div>
 
       <div class="win editor" data-id="w1">
@@ -1329,7 +1258,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Notes</span></div>
         <div class="body"><div class="nt">
           <h4>Beta checklist</h4>
-          <div class="row"><span class="cb on"></span>Scenes per monitor</div>
+          <div class="row"><span class="cb on"></span>Layouts per monitor</div>
           <div class="row"><span class="cb on"></span>Crash reports</div>
           <div class="row"><span class="cb"></span>Landing page video</div>
         </div></div>
@@ -1343,44 +1272,29 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
       <div class="gap" data-id="g3" style="left:1116px;top:598px">12 px</div>
 
       <div class="veil" data-id="veil"></div>
-      <div class="hud" data-id="hud">
-        <div class="a mon"><svg viewBox="0 0 18 16" aria-hidden="true"><rect x="1" y="1" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 15h6M9 12v3" stroke="currentColor" stroke-width="1.4"/></svg>Main display</div>
-        <div class="a scene">Scene: Development</div>
-        <div class="a summary"><b data-id="sumL"></b><span data-id="sumO"></span></div>
-        <div class="a h2 wts">Windows to stack</div>
-        <div class="a wtsub">Add, remove, or drag to reorder</div>
-        <div class="a count" style="right:36px">4 windows</div>
-        <div class="a cardrow" data-id="cardrow"></div>
-        <div class="a divider"></div>
-        <div class="a h2 sl">Select layout</div>
-        <div class="a kh" style="right:36px"><kbd>←</kbd><kbd>→</kbd>navigate<span class="sp"></span><kbd>↵</kbd>apply</div>
-        <div class="a thumbs" data-id="thumbs"></div>
-      </div>
+      <div class="hud" data-id="hud"></div>
 
       <div class="keys" data-id="keys"></div>
       <div class="ring" data-id="ring"></div>
       <svg class="cursor" data-id="cursor" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2 L5 21 L10 16.5 L13.5 24 L16.5 22.7 L13 15.3 L19.5 15.3 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       <div class="rcur" data-id="rcur"><svg viewBox="0 0 32 20" width="32" height="20" aria-hidden="true"><path d="M1 10 L8 3 L8 7 L24 7 L24 3 L31 10 L24 17 L24 13 L8 13 L8 17 Z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
       <div class="menu" data-id="menu">
-        <div class="mh">ACTIVE SCENE</div>
-        <div class="mi act"><span class="mdot"></span>Development <span class="un">(unsaved)</span></div>
-        <div class="mi sub" data-id="mRestore">Restore<span class="sc">⌥S</span></div>
-        <div class="mi sub">Save</div>
-        <div class="mh">OTHER SCENES</div>
-        <div class="mi">Meetings</div><div class="mi">Writing</div>
+        <div class="mh">LAYOUTS</div>
+        <div class="mi lay" data-id="mDev"><div><div>Development</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Master + stack</div></div><span class="sc">⌘1</span></div>
+        <div class="mi lay" data-id="mMeet"><div><div>Meetings</div><div class="ms"><span class="mon-i"></span>Desktop 1 · Grid</div></div><span class="sc">⌘2</span></div>
         <div class="msep"></div>
-        <div class="mi">Arrange windows<span class="sc">⌥A</span></div>
+        <div class="mi">New Layout…</div><div class="mi">Manage Layouts…</div>
         <div class="msep"></div>
-        <div class="mi">New scene…</div><div class="mi">Manage scenes…</div>
+        <div class="mi">Organize Windows…<span class="sc">⌥A</span></div>
         <div class="msep"></div>
-        <div class="mi">Settings…</div><div class="mi">Quit Finestry</div>
+        <div class="mi">Preferences…</div><div class="mi">Configure Shortcuts…</div><div class="mi">Help<span class="sc">›</span></div><div class="mi">Quit Finestry</div>
       </div>
       <div class="dock" data-id="dock"><span class="ico i1" data-id="dk1">&lt;/&gt;</span><span class="ico i2" data-id="dk2">&gt;_</span><span class="ico i3" data-id="dk3">◎</span><span class="ico i4" data-id="dk4">≡</span></div>
       <div class="toast" data-id="toast"></div>
       <div class="duo" data-id="duo" hidden>
         <div class="mon2" style="left:70px;top:110px;width:800px;height:620px">
           <div class="bez" style="height:520px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="m1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w1) 30%, white)"><span class="ico i1">&lt;/&gt;</span></div></div><div class="mw" data-id="m2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w2) 30%, white)"><span class="ico i2">&gt;_</span></div></div><div class="mw" data-id="m3"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w3) 30%, white)"><span class="ico i3">◎</span></div></div><div class="mw" data-id="m4"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, var(--w4) 30%, white)"><span class="ico i4">≡</span></div></div>
           </div></div>
           <div class="neck" style="top:520px;width:90px;height:56px"></div><div class="foot" style="top:574px;width:220px"></div>
@@ -1388,7 +1302,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         </div>
         <div class="mon2" style="left:930px;top:220px;width:460px;height:510px">
           <div class="bez" style="height:300px"><div class="scr">
-            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development (unsaved)</span></div>
+            <div class="mbar2"><span class="fin-glyph"><i></i><i></i><i></i></span><span class="bt">Development</span></div>
             <div class="mw" data-id="t1"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.72 0.12 160) 30%, white)"><span class="ico i5">···</span></div></div><div class="mw" data-id="t2"><div class="mb"><i></i><i></i><i></i></div><div class="bd" style="background:color-mix(in oklch, oklch(0.70 0.14 25) 30%, white)"><span class="ico i6">@</span></div></div>
           </div></div>
           <div class="neck" style="top:300px;width:70px;height:166px"></div><div class="foot" style="top:464px;width:170px"></div>
@@ -1399,7 +1313,9 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     </div>
   </div>
 </div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f6.t">Set a window aside</h3><p class="lp-p" data-i="f6.p">Float one window out of the layout with a shortcut and the rest close the gap. Press it again and the window returns to its original slot.</p><kbd class="lp-k">⌥⇧W</kbd></div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f6.t">Float &amp; maximize</h3><p class="lp-p" data-i="f6.p">Float a window out of the layout or maximize it full-screen — the remaining windows close the gap. When you bring it back, the layout restores itself. Nothing breaks.</p><kbd class="lp-k">⌥⇧W</kbd></div></div>
+
+        <div class="lp-feat"><div class="lp-ftext lp-rv" style="grid-column:1/-1;max-width:640px"><h3 class="lp-h3" data-i="f9.t">Size memory</h3><p class="lp-p" data-i="f9.p">Finestry measures each app's real minimum and the steps it resizes in, then plans the layout around those numbers. The first result is already pixel-perfect — no crooked gaps, no overlapping edges.</p></div></div>
       </div>
     </div>
   </section>
@@ -1408,10 +1324,10 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
     <div class="lp-in lp-rv">
       <div class="lp-eyebrow" data-i="ex.eyebrow">And also</div>
       <ul class="lp-list">
-        <li><b data-i="ex1.t">Your own shortcuts</b><span data-i="ex1.p">Set shortcuts for every action, and for jumping straight to a saved scene.</span></li>
-        <li><b data-i="ex2.t">Desktops and monitors</b><span data-i="ex2.p">Works across different macOS desktops and across different monitors.</span></li>
-        <li><b data-i="ex3.t">Unlimited scenes</b><span data-i="ex3.p">Create as many scenes as you want.</span></li>
-        <li><b data-i="ex4.t">Auto-save</b><span data-i="ex4.p">Optionally save every move you make, so you never have to save by hand.</span></li>
+        <li><b data-i="ex1.t">Custom shortcuts</b><span data-i="ex1.p">Set your own shortcut for every action — including jumping straight to a specific layout.</span></li>
+        <li><b data-i="ex3.t">Unlimited layouts</b><span data-i="ex3.p">Create as many layouts as you need. One per project, one per mood.</span></li>
+        <li><b data-i="ex4.t">Auto-save</b><span data-i="ex4.p">Every size you adjust by hand is kept in the layout automatically. No need to save after each tweak.</span></li>
+        <li><b data-i="ex2.t">macOS desktops</b><span data-i="ex2.p">Layouts work across different macOS desktops. Each window lands on the right one.</span></li>
       </ul>
     </div>
   </section>
@@ -1467,7 +1383,7 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
           <div class="nm" data-i="plan.free">Free</div>
           <div class="pr">€0</div>
           <ul>
-            <li data-i="free.1">Layouts for up to 4 windows</li>
+            <li data-i="free.1">Up to 4 windows per layout</li>
             <li data-i="free.2">HUD with drag to reorder</li>
             <li data-i="free.3">Arrange windows with ⌥A</li>
             <li data-i="free.4">Magnetic resize</li>
@@ -1477,14 +1393,14 @@ footer .lp-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px
         </div>
         <div class="lp-plan pro">
           <div class="nm">Pro</div>
-          <div class="pr">€3.99<small data-i="plan.once">one-time</small></div>
+          <div class="pr"><s>€3.99</s>€0<small data-i="plan.once">free for now</small></div>
           <ul>
             <li data-i="pro.1">Everything in Free</li>
-            <li data-i="pro.2">Named scenes</li>
-            <li data-i="pro.3">Scenes across multiple displays</li>
+            <li data-i="pro.2">Named layouts</li>
+            <li data-i="pro.3">Layouts across multiple displays</li>
             <li data-i="pro.4">Set a window aside</li>
             <li data-i="pro.5">Configurable shortcuts</li>
-            <li data-i="pro.6">Auto-save scenes</li>
+            <li data-i="pro.6">Auto-save layouts</li>
           </ul>
           <a class="lp-btn" aria-disabled="true" tabindex="-1" data-i="cta.download">Coming soon</a>
         </div>
@@ -1532,6 +1448,7 @@ function mountClip(root,CLIP){
     w2:{n:'Terminal',g:'&gt;_',t:'finestry — zsh — 171×66'},
     w3:{n:'Browser',g:'◎',t:'Finestry — finestry.app'},
     w4:{n:'Notes',g:'≡',t:'Beta checklist'}};
+  const ORDER0=['w1','w2','w3','w4'];
   const ico=(k,cls)=>'<span class="ico i'+k[1]+(cls?' '+cls:'')+'">'+APP[k].g+'</span>';
   const tint=k=>'color-mix(in oklch, var(--'+k+') 22%, white)';
   const LAYOUTS=[['cols','Columns'],['ms','Master + stack'],['grid','Grid 2×2'],['mr','Master right']];
@@ -1543,79 +1460,94 @@ function mountClip(root,CLIP){
   const tileOrder=(o,stagger)=>['M','S1','S2','S3'].forEach((s,i)=>setTimeout(()=>setRect(o[i],SLOT[s]),stagger?i*60:0));
   const messy=()=>{for(const k in MESSY){setRect(k,MESSY[k]);$(k).style.zIndex={w1:4,w2:3,w3:2,w4:1}[k]}};
 
-  // cards (one per window, positioned by slot)
-  const row=$('cardrow');
-  row.innerHTML=['w1','w2','w3','w4'].map(k=>'<div class="card" data-id="c'+k+'" style="background:'+tint(k)+'"><span class="x">×</span><div class="top">'+ico(k)+
-    '<div><div class="nm">'+APP[k].n+'</div><div class="wn"></div></div><div class="hd"><i></i><i></i><i></i></div></div><div class="ti">'+APP[k].t+'</div></div>').join('');
-  const cardTo=(k,i)=>$('c'+k).style.left=(i*236)+'px';
-  function setCards(o){o.forEach((k,i)=>{cardTo(k,i)})}
-  function number(o){o.forEach((k,i)=>$('c'+k).querySelector('.wn').textContent='Window '+(i+1))}
-
-  function render(o,sel){
-    $('thumbs').innerHTML=LAYOUTS.map(([id,n])=>'<div class="thumb L-'+id+(id===sel?' sel':'')+'"><div class="mini">'+
-      o.map(k=>'<i style="background:color-mix(in oklch, var(--'+k+') 45%, white)">'+ico(k)+'</i>').join('')+
-      '</div><div class="tl"><span class="chk">✓</span>'+n+'</div></div>').join('');
-    $('sumL').textContent=LAYOUTS.find(l=>l[0]===sel)[1];
-    $('sumO').textContent=sel==='ms'?APP[o[0]].n+' (master) · '+o.slice(1).map(k=>APP[k].n).join(' · ')
-      :o.map(k=>APP[k].n).join(' · ')+'  (left to right)';
+  // ---- HUD v5 (layout title, monitor cards, board, arrangement gallery, footer) ----
+  const SHADE={w1:'oklch(0.45 0.08 250)',w2:'oklch(0.48 0.07 160)',w3:'oklch(0.52 0.09 80)',w4:'oklch(0.50 0.08 100)'};
+  const BADGE={w1:'oklch(0.50 0.14 255)',w2:'oklch(0.50 0.09 185)',w3:'oklch(0.60 0.14 60)',w4:'oklch(0.62 0.13 90)'};
+  const ARR={
+    ms:[[0,0,.55,1],[.55,0,.45,1/3],[.55,1/3,.45,1/3],[.55,2/3,.45,1/3]],
+    cols:[[0,0,.25,1],[.25,0,.25,1],[.5,0,.25,1],[.75,0,.25,1]],
+    mr:[[.45,0,.55,1],[0,0,.45,1/3],[0,1/3,.45,1/3],[0,2/3,.45,1/3]],
+    grid:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]],
+    mt:[[0,0,1,.55],[0,.55,1/3,.45],[1/3,.55,1/3,.45],[2/3,.55,1/3,.45]],
+    rows:[[0,0,1,.25],[0,.25,1,.25],[0,.5,1,.25],[0,.75,1,.25]],
+    mb:[[0,.45,1,.55],[0,0,1/3,.45],[1/3,0,1/3,.45],[2/3,0,1/3,.45]]};
+  const ARRK=['ms','cols','mr','grid','mt','rows','mb'];
+  const fr=(f,W,H,pad,gap)=>{const iw=W-2*pad+gap,ih=H-2*pad+gap;return[pad+f[0]*iw,pad+f[1]*ih,f[2]*iw-gap,f[3]*ih-gap]};
+  const px=r=>'left:'+r[0]+'px;top:'+r[1]+'px;width:'+r[2]+'px;height:'+r[3]+'px';
+  $('hud').innerHTML='<div class="hv-title"><span>Layout:</span> Development</div>'+
+    '<div class="hv-mon sel" style="left:36px"><div class="k">⌘1</div><div class="mm" data-id="mm"></div><div class="nm">Main</div></div><i class="hv-stand" style="left:121px"></i>'+
+    '<div class="hv-mon" style="left:302px"><div class="k">⌘2</div><div class="mm"><i style="left:0;top:0;width:218px;height:72px;background:#dcdce0"></i></div><div class="nm">Secondary</div></div><i class="hv-stand" style="left:387px"></i>'+
+    '<div class="hv-lbl hv-blbl">BOARD<span>(4)</span></div><div class="hv-board" data-id="board"></div>'+
+    '<div class="hv-lbl hv-albl"><b style="font-weight:600">ARRANGEMENT</b><span data-id="arrN"></span></div><div class="hv-thumbs" data-id="thumbs"></div>'+
+    '<div class="hv-sep" style="top:636px"></div><div class="hv-add">ADD TO BOARD</div><div class="hv-empty">No other windows to tile</div>'+
+    '<div class="hv-sep" style="top:722px"></div>'+
+    '<div class="hv-foot"><span><kbd>↩</kbd>Apply</span><span><kbd>←↑↓→</kbd>Choose</span><span><kbd>⌃⇥</kbd>Monitor</span><span><kbd>esc</kbd>Close</span></div>'+
+    '<div class="hv-btns"><div class="hv-up" data-id="upd">Update «Development»<kbd>⌘S</kbd></div><div class="hv-new">Save as new…</div></div>';
+  $('thumbs').innerHTML=ARRK.map(a=>'<div class="hv-th" data-id="th-'+a+'">'+ARR[a].map((f,i)=>'<i style="'+px(fr(f,62,48,6,3))+';background:'+SHADE[ORDER0[i]]+'"></i>').join('')+'</div>').join('');
+  $('board').innerHTML=ORDER0.map((k,i)=>'<div class="hv-tile" data-id="t'+k+'" style="background:'+SHADE[k]+'"><span class="n" style="background:'+BADGE[k]+'"></span><span class="x">×</span>'+ico(k)+'<div class="tt">'+APP[k].t+'</div></div>').join('');
+  $('mm').innerHTML=ORDER0.map(k=>'<i data-id="mm'+k+'" style="background:'+SHADE[k]+'"></i>').join('');
+  function board(o,a,instant){
+    if(instant)$('board').classList.add('noanim');
+    o.forEach((k,i)=>{const t=$('t'+k);t.setAttribute('style',px(fr(ARR[a][i],600,320,14,12))+';background:'+SHADE[k]);t.querySelector('.n').textContent=i+1;
+      $('mm'+k).setAttribute('style',px(fr(ARR[a][i],218,72,0,3))+';background:'+SHADE[k])});
+    ARRK.forEach(x=>$('th-'+x).classList.toggle('sel',x===a));
+    $('arrN').textContent=(ARRK.indexOf(a)+1)+' of '+ARRK.length;
+    if(instant){void $('board').offsetWidth;$('board').classList.remove('noanim')}
   }
   const on=(id,v)=>$(id).classList.toggle('on',v);
   const keys=t=>{$('keys').innerHTML=t.map(k=>'<b>'+k+'</b>').join('')};
   const cur=(x,y)=>{$('cursor').style.left=x+'px';$('cursor').style.top=y+'px'};  // tip = (x+5, y+2)
   const ring=(x,y)=>{const r=$('ring');r.style.left=x+'px';r.style.top=y+'px';r.classList.remove('go');void r.offsetWidth;r.classList.add('go')};
   const gaps=['g1','g2','g3','gl1','gl2','gl3'];
-
-  function resetHUD(o,sel){row.classList.add('noanim');setCards(o);number(o);row.querySelectorAll('.card').forEach(c=>c.classList.remove('drag','lift'));render(o,sel);void row.offsetWidth;row.classList.remove('noanim');
+  const k=()=>wrap.clientWidth/1440;
+  const box=el=>{const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/k(),y:(r.top-s.top)/k(),w:r.width/k(),h:r.height/k()}};
+  const mid=el=>{const b=box(el);return[b.x+b.w/2,b.y+b.h/2]};
+  const curTo=el=>{const[x,y]=mid(el);cur(x-5,y-2)};
+  const clickAt=el=>{const[x,y]=mid(el);ring(x,y)};
+  function resetHUD(o,a){board(o,a,true);ORDER0.forEach(k=>$('t'+k).classList.remove('lift','drop'));$('upd').classList.remove('press');
     ['veil','hud','keys','tag','cursor'].forEach(i=>on(i,false));gaps.forEach(i=>on(i,false));$('cursor').classList.remove('slow')}
 
-  const ORDER=['w1','w2','w3','w4'];
+  const ORDER=ORDER0;
+  $('w1').classList.add('light');  // light editor so it never reads as a second terminal
   let T,LOOP,REST=0;
   if(CLIP===1){
     $('tagBig').innerHTML='Perfect layouts. <em>First try.</em>';$('tagSmall').textContent='Arrange with the HUD';
-    // Thumb "Master + stack" centre ≈ (576,632) in stage coords
     T=[[0,()=>{resetHUD(ORDER,'cols');messy();cur(1180,800)}],
        [700,()=>{keys(['⌥','A']);on('keys',true)}],
        [1000,()=>{on('veil',true);on('hud',true)}],
        [1300,()=>{on('keys',false);on('cursor',true)}],
-       [1350,()=>cur(571,630)],
-       [2250,()=>{ring(576,632);render(ORDER,'ms')}],
-       [2700,()=>{keys(['↵']);on('keys',true)}],
-       [3000,()=>{on('hud',false);on('veil',false);on('cursor',false)}],
-       [3100,()=>tileOrder(ORDER,true)],
-       [3500,()=>on('keys',false)],
-       [4000,()=>gaps.forEach(i=>on(i,true))],
-       [4700,()=>on('tag',true)],
-       [7800,()=>{on('tag',false);gaps.forEach(i=>on(i,false))}],
-       [8300,messy]];
-    LOOP=9400;REST=4700;
+       [1350,()=>curTo($('th-ms'))],
+       [2250,()=>{clickAt($('th-ms'));board(ORDER,'ms')}],
+       [3000,()=>{keys(['↩']);on('keys',true)}],
+       [3300,()=>{on('hud',false);on('veil',false);on('cursor',false)}],
+       [3400,()=>tileOrder(ORDER,true)],
+       [3800,()=>on('keys',false)],
+       [4300,()=>gaps.forEach(i=>on(i,true))],
+       [5000,()=>on('tag',true)],
+       [8100,()=>{on('tag',false);gaps.forEach(i=>on(i,false))}],
+       [8600,messy]];
+    LOOP=9700;REST=5000;
   }else if(CLIP===2){
     $('tagBig').innerHTML='Every window, <em>right where you want it.</em>';$('tagSmall').textContent='Reorder in the HUD';
-    const AFTER=['w2','w3','w1','w4'];
-    // Editor card handle at (446,401); target slot 3 handle at (918,401)
+    const AFTER=['w3','w2','w1','w4'];
     T=[[0,()=>{resetHUD(ORDER,'ms');tileOrder(ORDER,false);cur(900,820)}],
        [500,()=>{keys(['⌥','A']);on('keys',true)}],
        [800,()=>{on('veil',true);on('hud',true)}],
        [1100,()=>{on('keys',false);on('cursor',true)}],
-       [1150,()=>cur(441,399)],
-       [1950,()=>{$('cw1').classList.add('drag','lift');$('cursor').classList.add('slow')}],
-       [2100,()=>{cur(913,399);cardTo('w1',2)}],
-       [2350,()=>cardTo('w2',0)],
-       [2650,()=>cardTo('w3',1)],
-       [3050,()=>{$('cw1').classList.remove('lift');number(AFTER);render(AFTER,'ms')}],
-       [3400,()=>{keys(['↵']);on('keys',true)}],
-       [3700,()=>{on('hud',false);on('veil',false);on('cursor',false)}],
-       [3800,()=>tileOrder(AFTER,true)],
-       [4150,()=>on('keys',false)],
-       [4800,()=>on('tag',true)],
-       [7500,()=>on('tag',false)],
-       [7800,()=>tileOrder(ORDER,true)]];
-    LOOP=8800;REST=4800;
+       [1150,()=>curTo($('tw3'))],
+       [1950,()=>{$('tw3').classList.add('lift');$('tw1').classList.add('drop');$('cursor').classList.add('slow')}],
+       [2100,()=>{const[x,y]=mid($('tw1'));cur(x-5,y-2);const r=fr(ARR.ms[0],600,320,14,12);const t=$('tw3');t.style.left=r[0]+'px';t.style.top=r[1]+'px';t.style.width=r[2]+'px';t.style.height=r[3]+'px'}],
+       [3050,()=>{ORDER0.forEach(k=>$('t'+k).classList.remove('lift','drop'));board(AFTER,'ms')}],
+       [3600,()=>{keys(['↩']);on('keys',true)}],
+       [3900,()=>{on('hud',false);on('veil',false);on('cursor',false)}],
+       [4000,()=>tileOrder(AFTER,true)],
+       [4350,()=>on('keys',false)],
+       [5000,()=>on('tag',true)],
+       [7700,()=>on('tag',false)],
+       [8000,()=>tileOrder(ORDER,true)]];
+    LOOP=9000;REST=5000;
   }else{
     const base=()=>{['veil','hud','keys','tag','cursor','rcur','menu','toast','dock'].forEach(i=>on(i,false));gaps.forEach(i=>on(i,false));$('cursor').classList.remove('slow');$('rcur').classList.remove('slow')};
-    const k=()=>wrap.clientWidth/1440;
-    const box=el=>{const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/k(),y:(r.top-s.top)/k(),w:r.width/k(),h:r.height/k()}};
-    const mid=el=>{const b=box(el);return[b.x+b.w/2,b.y+b.h/2]};
-    const curTo=el=>{const[x,y]=mid(el);cur(x-5,y-2)};
     const rc=(x,y)=>{$('rcur').style.left=x+'px';$('rcur').style.top=y+'px'};
     const toast=t=>{$('toast').textContent=t;on('toast',true)};
     function placeGaps(mw){const gx=12+mw;$('gl1').style.left=gx+'px';$('g1').style.left=(gx-20)+'px';
@@ -1638,30 +1570,31 @@ function mountClip(root,CLIP){
          [7600,()=>tileOrder(ORDER,true)]];
       LOOP=8600;REST=4200;
     }else if(CLIP===4){
-      $('tagBig').innerHTML='Your workspace, <em>one click away.</em>';$('tagSmall').textContent='Scenes';
-      T=[[0,()=>{base();$('mRestore').classList.remove('hl');$('menu').style.left=(box($('fin')).x-8)+'px';tileOrder(ORDER,false);$('scn').textContent='Development';cur(900,600)}],
-         [600,()=>{messy();$('scn').textContent='Development (unsaved)'}],
-         [1600,()=>on('cursor',true)],
-         [1650,()=>curTo($('fin'))],
-         [2450,()=>{const[x,y]=mid($('fin'));ring(x,y);on('menu',true)}],
-         [2700,()=>curTo($('mRestore'))],
-         [3450,()=>{const[x,y]=mid($('mRestore'));$('mRestore').classList.add('hl');ring(x,y)}],
-         [3700,()=>{on('menu',false);on('cursor',false)}],
-         [3800,()=>{zClear();tileOrder(ORDER,true);$('scn').textContent='Development'}],
-         [4800,()=>on('tag',true)],
-         [7800,()=>on('tag',false)]];
-      LOOP=8600;REST=4800;
+      $('tagBig').innerHTML='Your workspace, <em>one click away.</em>';$('tagSmall').textContent='Layouts';
+      const GRID=[[12,40,702,418],[726,40,702,418],[12,470,702,418],[726,470,702,418]];
+      const grid=()=>ORDER.forEach((w,i)=>setTimeout(()=>setRect(w,GRID[i]),i*60));
+      const swapPills=(sel)=>{if(sel==='meet'){$('pDev').classList.remove('sel');$('pDev').textContent='Development';$('pOther').classList.add('sel');$('pOther').textContent='✓ Meetings'}else{$('pOther').classList.remove('sel');$('pOther').textContent='Perso';$('pDev').classList.add('sel');$('pDev').textContent='✓ Development'}};
+      T=[[0,()=>{base();tileOrder(ORDER,false);swapPills('dev');cur(900,600)}],
+         [700,()=>on('cursor',true)],
+         [750,()=>curTo($('pOther'))],
+         [1550,()=>{const[x,y]=mid($('pOther'));ring(x,y)}],
+         [1700,()=>{swapPills('meet');on('cursor',false)}],
+         [1800,()=>grid()],
+         [2800,()=>on('tag',true)],
+         [5900,()=>on('tag',false)],
+         [6300,()=>{tileOrder(ORDER,true);swapPills('dev')}]];
+      LOOP=7300;REST=2800;
     }else if(CLIP===5){
-      $('tagBig').innerHTML='One scene. <em>Every screen.</em>';$('tagSmall').textContent='Multi-monitor scenes';
+      $('tagBig').innerHTML='One layout. <em>Every screen.</em>';$('tagSmall').textContent='Multi-monitor layouts';
       ['w1','w2','w3','w4'].forEach(w=>$(w).hidden=true);root.querySelector('.menubar').hidden=true;$('duo').hidden=false;
       const MM={m1:[60,40,440,300],m2:[330,220,320,190],m3:[470,60,270,300],m4:[150,300,220,160],t1:[40,40,220,170],t2:[160,80,240,160]};
       const MT={m1:[8,22,420,470],m2:[436,22,336,151],m3:[436,181,336,151],m4:[436,340,336,152],t1:[8,20,208,252],t2:[224,20,208,252]};
       const bars=t=>root.querySelectorAll('.bt').forEach(e=>e.textContent=t);
-      const mess=()=>{for(const m in MM)setRect(m,MM[m]);bars('Development (unsaved)')};
+      const mess=()=>{for(const m in MM)setRect(m,MM[m]);bars('No layout')};
       T=[[0,()=>{base();mess()}],
-         [700,()=>{keys(['⌥','1']);on('keys',true)}],
-         [1000,()=>{Object.keys(MT).forEach((m,i)=>setTimeout(()=>setRect(m,MT[m]),i*60));bars('Main display: Master + stack  |  Secondary: Halves')}],
-         [1300,()=>toast('Scene “Development” restored on 2 displays')],
+         [700,()=>{keys(['⌘','1']);on('keys',true)}],
+         [1000,()=>{Object.keys(MT).forEach((m,i)=>setTimeout(()=>setRect(m,MT[m]),i*60));bars('Development')}],
+         [1300,()=>toast('Layout “Development” applied on 2 displays')],
          [1700,()=>on('keys',false)],
          [2700,()=>on('toast',false)],
          [3000,()=>on('tag',true)],
@@ -1670,49 +1603,51 @@ function mountClip(root,CLIP){
       LOOP=7800;REST=3000;
     }else if(CLIP===7){
       $('tagBig').innerHTML='Open a window. <em>It finds its place.</em>';$('tagSmall').textContent='Auto-tiling';
-      const FULL=[12,40,1416,848],L=[12,40,702,848],R=[726,40,702,848],LAUNCH=[480,190,620,430];
-      ['w3','w4'].forEach(w=>$(w).hidden=true);
-      T=[[0,()=>{base();zClear();$('w2').classList.add('gone');setRect('w2',LAUNCH);setRect('w1',FULL);$('w2').style.zIndex=5}],
-         [900,()=>$('w2').classList.remove('gone')],
-         [1600,()=>{setRect('w1',L);setRect('w2',R)}],
-         [2700,()=>on('tag',true)],
-         [5900,()=>on('tag',false)],
-         [6300,()=>$('w2').classList.add('gone')],
-         [6550,()=>setRect('w1',FULL)]];
-      LOOP=7600;REST=2700;
+      const L=[12,40,702,848],R=[726,40,702,848],RT=[726,40,702,418],RB=[726,470,702,418],LAUNCH=[560,230,600,420];
+      $('w4').hidden=true;
+      T=[[0,()=>{base();zClear();$('w2').classList.remove('float');$('w3').classList.add('gone');setRect('w3',LAUNCH);setRect('w1',L);setRect('w2',R);$('w3').style.zIndex=5}],
+         [700,()=>{$('w2').style.zIndex=4;$('w2').classList.add('float')}],
+         [1500,()=>$('w3').classList.remove('gone')],
+         [2200,()=>{$('w2').classList.remove('float');setRect('w2',RT);setRect('w3',RB)}],
+         [3300,()=>on('tag',true)],
+         [6500,()=>on('tag',false)],
+         [6900,()=>$('w3').classList.add('gone')],
+         [7150,()=>setRect('w2',R)]];
+      LOOP=8200;REST=3300;
     }else if(CLIP===8){
-      $('tagBig').innerHTML='It remembers <em>where everything goes.</em>';$('tagSmall').textContent='Position memory';
-      T=[[0,()=>{base();zClear();on('dock',false);$('w2').classList.remove('gone');tileOrder(ORDER,false);cur(1100,640)}],
-         [500,()=>on('dock',true)],
-         [1100,()=>{const b=box($('dk2'));$('w2').style.zIndex=6;setRect('w2',[b.x,b.y,b.w,b.h]);$('w2').classList.add('gone')}],
-         [1450,()=>{setRect('w3',[784,40,644,418]);setTimeout(()=>setRect('w4',[784,470,644,418]),60)}],
-         [1700,()=>toast('Terminal — minimized')],
-         [2700,()=>on('toast',false)],
-         [2800,()=>on('cursor',true)],
-         [2850,()=>curTo($('dk2'))],
-         [3650,()=>{const[x,y]=mid($('dk2'));ring(x,y)}],
-         [3800,()=>{$('w2').classList.remove('gone');tileOrder(ORDER,true);on('cursor',false)}],
-         [4100,()=>toast('Terminal — back in its place')],
-         [4700,()=>on('dock',false)],
-         [5100,()=>on('toast',false)],
+      $('tagBig').innerHTML='Move it <em>without the mouse.</em>';$('tagSmall').textContent='Move with the keyboard';
+      stage.insertAdjacentHTML('beforeend',
+        '<div class="kv-dim" data-id="kvDim"></div>'+
+        '<div class="kv-dest" data-id="kvDest"><div class="lbl"></div></div>'+
+        '<svg class="kv-arrow" data-id="kvArrow" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><polygon points="30,4 56,30 42,30 42,56 18,56 18,30 4,30" fill="#f08a24" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>');
+      const put=r=>{const e=$('kvDest');e.style.left=r[0]+'px';e.style.top=r[1]+'px';e.style.width=r[2]+'px';e.style.height=r[3]+'px'};
+      const arrow=(x,y,rot)=>{const a=$('kvArrow');a.style.left=x+'px';a.style.top=y+'px';a.style.transform='rotate('+rot+'deg)'};
+      const focus=w=>{ORDER0.forEach(k=>$(k).classList.remove('kv-focus'));if(w)$(w).classList.add('kv-focus')};
+      // Notes (w4, bottom of stack) moves up then left into master
+      const AFTER=['w4','w2','w1','w3'];
+      T=[[0,()=>{base();zClear();on('kvDim',false);on('kvDest',false);on('kvArrow',false);focus(null);tileOrder(ORDER,false);put(SLOT.S3)}],
+         [600,()=>{keys(['⌃','⌥']);on('keys',true)}],
+         [800,()=>{focus('w4');on('kvDim',true)}],
+         [1400,()=>{keys(['⌃','⌥','↑']);on('kvDest',true);put(SLOT.S2);arrow(SLOT.S3[0]+SLOT.S3[2]/2-30,SLOT.S3[1]-50,0);on('kvArrow',true)}],
+         [2200,()=>{keys(['⌃','⌥']);on('kvArrow',false)}],
+         [2900,()=>{keys(['⌃','⌥','←']);put(SLOT.M);arrow(SLOT.S2[0]-60,SLOT.S2[1]+SLOT.S2[3]/2-30,-90);on('kvArrow',true)}],
+         [3700,()=>{keys(['⌃','⌥']);on('kvArrow',false)}],
+         [4500,()=>{on('keys',false);on('kvDim',false);on('kvDest',false);focus(null);tileOrder(AFTER,false)}],
          [5400,()=>on('tag',true)],
-         [8300,()=>on('tag',false)]];
-      LOOP=9100;REST=5400;
+         [8400,()=>on('tag',false)],
+         [8900,()=>tileOrder(ORDER,true)]];
+      LOOP=9800;REST=5400;
     }else{
       $('tagBig').innerHTML='Step out. <em>Step back in.</em>';$('tagSmall').textContent='Set a window aside';
       T=[[0,()=>{base();zClear();$('w3').classList.remove('float');tileOrder(ORDER,false)}],
-         [600,()=>{keys(['⌥','⇧','W']);on('keys',true)}],
          [900,()=>{$('w3').style.zIndex=10;$('w3').classList.add('float');setRect('w3',[470,200,560,420]);setRect('w2',[784,40,644,418]);setTimeout(()=>setRect('w4',[784,470,644,418]),60)}],
          [1200,()=>toast('Browser — set aside')],
-         [2300,()=>on('keys',false)],
          [2700,()=>on('toast',false)],
-         [3300,()=>{keys(['⌥','⇧','W']);on('keys',true)}],
-         [3600,()=>{$('w3').classList.remove('float');tileOrder(ORDER,true)}],
-         [3900,()=>toast('Browser — back in its slot')],
-         [4800,()=>on('keys',false)],
+         [3600,()=>{$('w3').classList.remove('float');setRect('w4',[784,470,644,203]);setRect('w3',[784,685,644,203])}],
+         [3900,()=>toast('Browser — back in the layout')],
          [5100,()=>on('toast',false)],
          [5500,()=>on('tag',true)],
-         [8400,()=>on('tag',false)]];
+         [8400,()=>{on('tag',false);$('w3').style.zIndex='';tileOrder(ORDER,true)}]];
       LOOP=9200;REST=5500;
     }
   }
@@ -1735,26 +1670,26 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
   const ES={
     'nav.features':'Funciones','nav.about':'Sobre mí','nav.how':'Cómo funciona','nav.pricing':'Precio','nav.download':'Próximamente',
     'hero.eyebrow':'Mosaico de ventanas para macOS 14+','hero.title':'Layouts perfectos.<br>A la primera.',
-    'hero.lead':'Finestry coloca tus ventanas en layouts exactos, con el mismo gap en todas partes, recuerda dónde va cada una y las guarda como escenas que recuperas con un atajo.',
+    'hero.lead':'Finestry coloca tus ventanas en mosaico con el mismo gap en todas partes. Guarda tus disposiciones favoritas como layouts y recupéralas con un atajo.',
     'cta.download':'Próximamente','cta.see':'Verlo en acción','cta.note':'Disponible muy pronto',
-    'spec.hud':'abre el HUD','spec.gap':'Gaps a tu medida, idénticos en todas partes','spec.max':'Hasta 4 ventanas por layout',
+    'spec.hud':'abre el HUD','spec.gap':'Gaps a tu medida, idénticos en todas partes',
     'prob.eyebrow':'El problema','prob.title':'Otras herramientas adivinan el tamaño. Las apps lo rechazan.',
     'prob.p1':'Terminal se ajusta a su rejilla de caracteres. Algunas apps no bajan de un tamaño mínimo. Si pides un tamaño que la app no acepta, salen gaps torcidos y bordes que se pisan.',
     'prob.p2':'Finestry mide antes cada app: su mínimo real y los pasos en que cambia de tamaño. Después planifica todo el layout con esos datos, así que el primer resultado ya es el bueno.',
     'feat.eyebrow':'Funciones','feat.title':'Cada cosa en su sitio.',
-    'f2.t':'Arrastra para reordenar','f2.p':'Abre el HUD y arrastra cualquier tarjeta, también la de la ventana master, a otra posición. Todas las ventanas pasan a su nuevo sitio de una vez.',
-    'f3.t':'Redimensionado magnético','f3.p':'Arrastra el borde entre dos ventanas. Al soltar, las vecinas se ajustan para llenar el espacio y mantener el gap exacto, sin bajar nunca del mínimo de cada app.',
-    'f4.t':'Escenas','f4.p':'Guarda un layout como escena con nombre, como Development o Reuniones. Finestry te avisa cuando algo cambia y la restaura desde la barra de menús o con un atajo.',
-    'f5.t':'Todas las pantallas a la vez','f5.p':'Una escena recuerda cada monitor. Al restaurarla, todas las pantallas se colocan a la vez, en el escritorio correcto.',
-    'f6.t':'Aparta una ventana','f6.p':'Saca una ventana del layout con un atajo y el resto ocupa el hueco. Repítelo y la ventana vuelve a su sitio original.',
+    'f2.t':'Reordena con el HUD','f2.p':'Abre el HUD para ver todo el layout de un vistazo. Arrastra una ventana sobre otra para intercambiarlas. Pulsa Intro y todas pasan a su nuevo sitio de una vez.',
+    'f3.t':'Redimensionado magnético','f3.p':'Redimensiona una ventana y las vecinas se reajustan para llenar el hueco, como piezas en un tablero magnético. El layout se moldea a tus necesidades sin romperse.',
+    'f4.t':'Layouts','f4.p':'Guarda la disposición de tus ventanas como un layout con nombre — Development, Reuniones, Diseño — con cada tamaño que ajustaste a mano. Cambia entre ellos desde las pills en la barra de menú o con un atajo, y toda la pantalla se reorganiza de golpe.',
+    'f5.t':'Multi-monitor','f5.p':'Un layout abarca todas las pantallas que tengas. Al aplicarlo, todos los monitores se colocan a la vez, cada ventana en su escritorio correcto.',
+    'f6.t':'Flotar y maximizar','f6.p':'Saca una ventana del layout o maximízala a pantalla completa — las demás cierran el hueco. Cuando la devuelves, el layout se restaura solo. Nada se rompe.',
     'how.eyebrow':'Cómo funciona','how.title':'Mide una vez. Coloca una vez.',
     's1.t':'Sondeo','s1.p':'Un sondeo rápido por ventana descubre los tamaños que cada app acepta de verdad. El resultado se guarda por app y versión.',
     's2.t':'Reconciliación','s2.p':'Aritmética sobre los tamaños reales: ajustar a la rejilla de cada app, llenar la pantalla y mantener todos los gaps iguales.',
     's3.t':'Aplicación','s3.p':'Una comprobación final revisa mínimos, bordes de pantalla, solapes y gaps. Después solo se mueven las ventanas que cambian, una sola vez.',
     'price.eyebrow':'Precio','price.title':'Pagas una vez. Es tuyo.','price.beta':'Muy pronto. Durante la beta, todas las funciones estarán desbloqueadas.',
-    'plan.free':'Gratis','plan.getfree':'Próximamente','plan.once':'pago único','plan.note':'Los planes y precios pueden cambiar antes del lanzamiento.',
-    'free.1':'Layouts de hasta 4 ventanas','free.2':'HUD con arrastrar para reordenar','free.3':'Organizar ventanas con ⌥A','free.4':'Redimensionado magnético','free.5':'Una pantalla',
-    'pro.1':'Todo lo de Gratis','pro.2':'Escenas con nombre','pro.3':'Escenas en varias pantallas','pro.4':'Apartar una ventana','pro.5':'Atajos configurables','pro.6':'Guardado automático de escenas',
+    'plan.free':'Gratis','plan.getfree':'Próximamente','plan.once':'gratis por ahora','plan.note':'Los planes y precios pueden cambiar antes del lanzamiento.',
+    'free.1':'Hasta 4 ventanas por layout','free.2':'HUD con arrastrar para reordenar','free.3':'Organizar ventanas con ⌥A','free.4':'Redimensionado magnético','free.5':'Una pantalla',
+    'pro.1':'Todo lo de Gratis','pro.2':'Layouts con nombre','pro.3':'Layouts en varias pantallas','pro.4':'Apartar una ventana','pro.5':'Atajos configurables','pro.6':'Guardado automático de layouts',
     'faq.title':'Preguntas y respuestas.',
     'q1':'¿En qué Macs funciona?','a1':'En cualquier Mac con macOS 14 Sonoma o posterior.',
     'q2':'¿Por qué pide acceso de Accesibilidad?','a2':'macOS solo permite mover y redimensionar ventanas de otras apps a través del permiso de Accesibilidad. Finestry lo necesita para colocar tus ventanas.',
@@ -1762,14 +1697,15 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'q4':'¿Es una suscripción?','a4':'No. Finestry será un pago único, y gratis mientras dure la beta.',
     'final.eyebrow':'Muy pronto','final.title':'Tus ventanas, en orden.','final.lead':'Finestry está casi lista. La beta llega muy pronto, con todas las funciones desbloqueadas.',
     'foot':'Hecho por Vicent, desarrollador independiente',
-    'motto':'Cada píxel aprovechado. Tus ventanas se mueven como piezas en un <em>tablero magnético</em>.',
-    'f7.t':'Mosaico automático','f7.p':'Abre una segunda ventana y Finestry reparte la pantalla entre las dos, sin atajos ni menús. Cierra una y la otra recupera la pantalla entera.',
-    'f8.t':'Recuerda dónde va cada cosa','f8.p':'Minimiza una ventana y el resto ocupa el espacio. Recupérala y vuelve justo al hueco que dejó. Finestry recuerda tus disposiciones, incluso después de reiniciar.',
+    'motto':'Ni un píxel desaprovechado.',
+    'f7.t':'Auto-tiling','f7.p':'Abre una ventana nueva y se coloca sola, cogiendo espacio de la ventana que tienes en el foco — como yabai, pero automático. Cierra una y el resto ocupa el hueco. Sin atajos ni menús.',
+    'f8.t':'Muévela con el teclado','f8.p':'Mantén ⌃⌥ y se ilumina el hueco de la ventana con el foco. Cada flecha la lleva un hueco más allá y, al soltar, todas las ventanas saltan a su nuevo sitio. Los tamaños se quedan exactamente como estaban.',
+    'f9.t':'Memoria de tamaño','f9.p':'Finestry mide el mínimo real de cada app y los pasos con los que redimensiona, y planifica el layout con esos datos. El primer resultado ya es perfecto al píxel — sin gaps torcidos ni bordes que se pisan.',
     'ex.eyebrow':'Y además',
-    'ex1.t':'Atajos a tu medida','ex1.p':'Configura tus propios atajos, tanto para acciones como para ir directo a una escena guardada.',
-    'ex2.t':'Escritorios y monitores','ex2.p':'Funciona con distintos escritorios de macOS y con distintos monitores.',
-    'ex3.t':'Escenas sin límite','ex3.p':'Crea tantas escenas como quieras.',
-    'ex4.t':'Guardado automático','ex4.p':'Opción de guardar automáticamente cada movimiento que hagas, para no tener que guardarlo a mano.',
+    'ex1.t':'Atajos personalizables','ex1.p':'Configura tu propio atajo para cada acción, incluido saltar directo a un layout concreto.',
+    'ex2.t':'Escritorios de macOS','ex2.p':'Los layouts funcionan con distintos escritorios de macOS. Cada ventana aterriza en el que le toca.',
+    'ex3.t':'Layouts sin límite','ex3.p':'Crea tantos layouts como necesites. Uno por proyecto, uno por estado de ánimo.',
+    'ex4.t':'Guardado automático','ex4.p':'Cada tamaño que ajustas a mano se guarda en el layout automáticamente. Sin tener que guardar tras cada retoque.',
     'about.eyebrow':'Quién hay detrás','about.title':'Hola, soy Vicent.',
     'about.p1':'Hago Finestry yo solo, desde España, en mi tiempo libre. Quería que mis ventanas encajaran perfectas cada vez, así que empecé a construir la herramienta yo mismo.',
     'about.p2':'No hay empresa ni equipo de soporte. Leo y respondo cada mensaje personalmente, así que la respuesta puede tardar unos días.',
