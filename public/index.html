@@ -119,9 +119,8 @@ body{font:400 17px/1.65 var(--text);color:var(--fg);background:var(--bg);-webkit
 
 /* --- PRICING --- */
 #pricing{padding:80px 0;border-bottom:2px solid var(--rule)}
-.lp-plans{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:32px}
-.lp-plan{padding:28px 32px;border:1px solid var(--line)}
-.lp-plan.pro{border-color:var(--fg);border-width:1.5px}
+.lp-plans{display:grid;grid-template-columns:1fr;gap:0;margin-top:32px;max-width:480px;margin-left:auto;margin-right:auto}
+.lp-plan{padding:28px 32px;border:1.5px solid var(--fg)}
 .lp-plan .nm{font:500 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em}
 .lp-plan .pr{font:700 42px/1 var(--display);margin:12px 0 20px;letter-spacing:-.02em}
 .lp-plan .pr s{color:var(--muted);text-decoration:line-through;font-size:24px;margin-right:4px}
@@ -169,7 +168,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
   .lp-steps{grid-template-columns:1fr;gap:32px}
   .lp-me{grid-template-columns:1fr}
   .lp-avatar{margin:0 auto}
-  .lp-plans{grid-template-columns:1fr}
+
   footer .lp-in{flex-direction:column;gap:8px;text-align:center}
 }
 
@@ -1400,36 +1399,27 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
     <div class="lp-in">
       <div class="lp-rv">
         <div class="lp-eyebrow" data-i="price.eyebrow">Pricing</div>
-        <h2 class="lp-h2" data-i="price.title">Pay once. Keep it.</h2>
-        <div class="lp-beta"><i></i><span data-i="price.beta">Launching soon. During the beta, every feature will be unlocked.</span></div>
+        <h2 class="lp-h2" data-i="price.title">The full app. One price.</h2>
+        <div class="lp-beta"><i></i><span data-i="price.beta">Free for a limited time. Every feature included.</span></div>
       </div>
       <div class="lp-plans lp-rv">
         <div class="lp-plan">
-          <div class="nm" data-i="plan.free">Free</div>
-          <div class="pr">€0</div>
+          <div class="nm" data-i="plan.name">Finestry</div>
+          <div class="pr"><s>€14.99</s>€0<small data-i="plan.once">free for a limited time</small></div>
           <ul>
-            <li data-i="free.2">HUD with drag to reorder</li>
-            <li data-i="free.3">Arrange windows with ⌥A</li>
-            <li data-i="free.4">Magnetic resize</li>
-            <li data-i="free.5">One display</li>
-          </ul>
-          <a class="lp-btn ghost" aria-disabled="true" tabindex="-1" data-i="plan.getfree">Coming soon</a>
-        </div>
-        <div class="lp-plan pro">
-          <div class="nm">Pro</div>
-          <div class="pr"><s>€3.99</s>€0<small data-i="plan.once">free for now</small></div>
-          <ul>
-            <li data-i="pro.1">Everything in Free</li>
-            <li data-i="pro.2">Named layouts</li>
-            <li data-i="pro.3">Layouts across multiple displays</li>
-            <li data-i="pro.4">Set a window aside</li>
-            <li data-i="pro.5">Configurable shortcuts</li>
-            <li data-i="pro.6">Auto-save layouts</li>
+            <li data-i="feat.1">HUD with drag to reorder</li>
+            <li data-i="feat.2">Arrange windows with ⌥A</li>
+            <li data-i="feat.3">Magnetic resize</li>
+            <li data-i="feat.4">Named layouts</li>
+            <li data-i="feat.5">Layouts across multiple displays</li>
+            <li data-i="feat.6">Set a window aside</li>
+            <li data-i="feat.7">Configurable shortcuts</li>
+            <li data-i="feat.8">Auto-save layouts</li>
           </ul>
           <a class="lp-btn" aria-disabled="true" tabindex="-1" data-i="cta.download">Coming soon</a>
         </div>
       </div>
-      <p class="lp-plannote" data-i="plan.note">Plans and prices may change before launch.</p>
+      <p class="lp-plannote" data-i="plan.note">Price may change before launch.</p>
     </div>
   </section>
 
@@ -1441,7 +1431,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
         <details><summary><span data-i="q1">Which Macs does it run on?</span><span class="pl"></span></summary><div class="ans"><div><p data-i="a1">Any Mac running macOS 14 Sonoma or later.</p></div></div></details>
         <details><summary><span data-i="q2">Why does it ask for Accessibility access?</span><span class="pl"></span></summary><div class="ans"><div><p data-i="a2">macOS only lets an app move and resize other apps' windows through the Accessibility permission. Finestry needs it to place your windows.</p></div></div></details>
         <details><summary><span data-i="q3">What do crash reports include?</span><span class="pl"></span></summary><div class="ans"><div><p data-i="a3">Reports are only sent with your consent. Logs never include window titles, and you can also send a report yourself from the menu.</p></div></div></details>
-        <details><summary><span data-i="q4">Is it a subscription?</span><span class="pl"></span></summary><div class="ans"><div><p data-i="a4">No. Finestry will be a one-time purchase, and free during the beta.</p></div></div></details>
+        <details><summary><span data-i="q4">Is it a subscription?</span><span class="pl"></span></summary><div class="ans"><div><p data-i="a4">No. Finestry will be a one-time purchase. It is free for a limited time.</p></div></div></details>
         <details><summary><span data-i="q5">Who answers my messages?</span><span class="pl"></span></summary><div class="ans"><div><p data-i="a5">I do. Finestry is a one-person project, so please be patient if a reply takes a few days.</p></div></div></details>
       </div>
     </div>
@@ -1451,7 +1441,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
     <div class="lp-in lp-rv">
       <div class="lp-eyebrow" data-i="final.eyebrow">Coming soon</div>
       <h2 class="lp-h2" data-i="final.title">Your windows, in order.</h2>
-      <p class="lp-lead" style="margin-inline:auto" data-i="final.lead">Finestry is almost ready. The beta is coming very soon, with every feature unlocked.</p>
+      <p class="lp-lead" style="margin-inline:auto" data-i="final.lead">Finestry is almost ready. Free for a limited time, with every feature included.</p>
       <div class="lp-cta"><a class="lp-btn" aria-disabled="true" tabindex="-1" data-i="cta.download">Coming soon</a><span class="lp-note">macOS 14+</span></div>
     </div>
   </section>
@@ -1714,16 +1704,15 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     's1.t':'Sondeo','s1.p':'Un sondeo rápido por ventana descubre los tamaños que cada app acepta de verdad. El resultado se guarda por app y versión.',
     's2.t':'Reconciliación','s2.p':'Aritmética sobre los tamaños reales: ajustar a la rejilla de cada app, llenar la pantalla y mantener todos los gaps iguales.',
     's3.t':'Aplicación','s3.p':'Una comprobación final revisa mínimos, bordes de pantalla, solapes y gaps. Después solo se mueven las ventanas que cambian, una sola vez.',
-    'price.eyebrow':'Precio','price.title':'Pagas una vez. Es tuyo.','price.beta':'Muy pronto. Durante la beta, todas las funciones estarán desbloqueadas.',
-    'plan.free':'Gratis','plan.getfree':'Próximamente','plan.once':'gratis por ahora','plan.note':'Los planes y precios pueden cambiar antes del lanzamiento.',
-    'free.2':'HUD con arrastrar para reordenar','free.3':'Organizar ventanas con ⌥A','free.4':'Redimensionado magnético','free.5':'Una pantalla',
-    'pro.1':'Todo lo de Gratis','pro.2':'Layouts con nombre','pro.3':'Layouts en varias pantallas','pro.4':'Apartar una ventana','pro.5':'Atajos configurables','pro.6':'Guardado automático de layouts',
+    'price.eyebrow':'Precio','price.title':'La app completa. Un solo precio.','price.beta':'Gratis por tiempo limitado. Todas las funciones incluidas.',
+    'plan.name':'Finestry','plan.once':'gratis por tiempo limitado','plan.note':'El precio puede cambiar antes del lanzamiento.',
+    'feat.1':'HUD con arrastrar para reordenar','feat.2':'Organizar ventanas con ⌥A','feat.3':'Redimensionado magnético','feat.4':'Layouts con nombre','feat.5':'Layouts en varias pantallas','feat.6':'Apartar una ventana','feat.7':'Atajos configurables','feat.8':'Guardado automático de layouts',
     'faq.title':'Preguntas y respuestas.',
     'q1':'¿En qué Macs funciona?','a1':'En cualquier Mac con macOS 14 Sonoma o posterior.',
     'q2':'¿Por qué pide acceso de Accesibilidad?','a2':'macOS solo permite mover y redimensionar ventanas de otras apps a través del permiso de Accesibilidad. Finestry lo necesita para colocar tus ventanas.',
     'q3':'¿Qué incluyen los informes de errores?','a3':'Solo se envían con tu consentimiento. Los registros nunca incluyen títulos de ventanas, y también puedes enviar un informe tú mismo desde el menú.',
-    'q4':'¿Es una suscripción?','a4':'No. Finestry será un pago único, y gratis mientras dure la beta.',
-    'final.eyebrow':'Muy pronto','final.title':'Tus ventanas, en orden.','final.lead':'Finestry está casi lista. La beta llega muy pronto, con todas las funciones desbloqueadas.',
+    'q4':'¿Es una suscripción?','a4':'No. Finestry será un pago único. Es gratis por tiempo limitado.',
+    'final.eyebrow':'Muy pronto','final.title':'Tus ventanas, en orden.','final.lead':'Finestry está casi lista. Gratis por tiempo limitado, con todas las funciones incluidas.',
     'foot':'Hecho por Vicent, desarrollador independiente',
     'motto':'Ni un píxel desaprovechado.',
     'f7.t':'Auto-tiling','f7.p':'Abre una ventana nueva y se coloca sola, cogiendo espacio de la ventana que tienes en el foco — como yabai, pero automático. Cierra una y el resto ocupa el hueco. Sin atajos ni menús.',
