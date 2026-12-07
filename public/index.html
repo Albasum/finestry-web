@@ -97,6 +97,9 @@ body{font:400 17px/1.65 var(--text);color:var(--fg);background:var(--bg);-webkit
 .lp-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px}
 .lp-cols p{font:400 16px/1.65 var(--text);color:var(--muted)}
 
+/* --- QUICK START --- */
+#quickstart{padding:80px 0;border-bottom:2px solid var(--rule)}
+
 /* --- HOW IT WORKS --- */
 #how{padding:80px 0;border-bottom:2px solid var(--rule)}
 .lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:36px}
@@ -421,6 +424,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
   <div class="lp-in">
     <a class="lp-logo" href="#top"><svg class="lp-logomark" viewBox="14 12 74 74" aria-hidden="true"><rect x="28" y="63" width="20" height="18" rx="5" fill="currentColor"/><rect x="20" y="41" width="44" height="19" rx="5" fill="currentColor"/><rect x="34" y="18" width="48" height="20" rx="5" fill="currentColor"/><circle cx="40.5" cy="24" r="2.1" fill="#ff5f57"/><circle cx="46.8" cy="24" r="2.1" fill="#febc2e"/><circle cx="53.1" cy="24" r="2.1" fill="#28c840"/></svg>Finestry</a>
     <div class="lp-links">
+      <a href="#quickstart" data-i="nav.quickstart">Quick Start</a>
       <a href="#features" data-i="nav.features">Features</a>
       <a href="#how" data-i="nav.how">How it works</a>
       <a href="#about" data-i="nav.about">About me</a>
@@ -560,6 +564,18 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
 
   <section class="lp-motto">
     <div class="lp-in lp-rv"><p class="lp-big" data-i="motto">Not a single pixel wasted.</p></div>
+  </section>
+
+  <section id="quickstart">
+    <div class="lp-in lp-rv">
+      <div class="lp-eyebrow" data-i="qs.eyebrow">Quick Start</div>
+      <h2 class="lp-h2" data-i="qs.title">Up and running in three steps.</h2>
+      <div class="lp-steps">
+        <div class="lp-step"><div class="n">01</div><h3 class="lp-h3" data-i="qs1.t">Open the HUD</h3><p data-i="qs1.p">Press <kbd class="lp-k">⌥A</kbd> to see your whole layout at a glance. Drag windows to reorder, pick a scene, and press Enter.</p></div>
+        <div class="lp-step"><div class="n">02</div><h3 class="lp-h3" data-i="qs2.t">Resize and move</h3><p data-i="qs2.p">Drag any edge — neighbours reshape automatically. Every change is saved to the active layout in real time.</p></div>
+        <div class="lp-step"><div class="n">03</div><h3 class="lp-h3" data-i="qs3.t">Name it, shortcut it</h3><p data-i="qs3.p">Save your workspace as a named layout — Development, Meetings, Design. Assign a shortcut and switch with one keystroke.</p></div>
+      </div>
+    </div>
   </section>
 
   <section id="features">
@@ -1374,7 +1390,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
           <p class="lp-lead" data-i="about.p1">I build Finestry on my own, from Spain, in my spare time. I wanted my windows to line up perfectly every time, so I started making the tool myself.</p>
           <p class="lp-p" data-i="about.p2">There is no company and no support team. I read and answer every message myself, so a reply can take a few days.</p>
           <p class="lp-p" data-i="about.p3">A note on English: my first language is Spanish and I often use a translator. If something I write sounds a bit odd, that's why. Messages in Spanish are always welcome.</p>
-          <p class="lp-sign" data-i="about.contact">Contact email coming with the beta.</p>
+          <p class="lp-sign" data-i="about.contact">beta@finestry.app</p>
         </div>
       </div>
     </div>
@@ -1392,7 +1408,6 @@ footer .lp-in{display:flex;justify-content:space-between;font:400 13px/1 var(--m
           <div class="nm" data-i="plan.free">Free</div>
           <div class="pr">€0</div>
           <ul>
-            <li data-i="free.1">Up to 4 windows per layout</li>
             <li data-i="free.2">HUD with drag to reorder</li>
             <li data-i="free.3">Arrange windows with ⌥A</li>
             <li data-i="free.4">Magnetic resize</li>
@@ -1486,12 +1501,12 @@ function mountClip(root,CLIP){
   $('hud').innerHTML='<div class="hv-title"><span>Layout:</span> Development</div>'+
     '<div class="hv-mon sel" style="left:36px"><div class="k">⌘1</div><div class="mm" data-id="mm"></div><div class="nm">Main</div></div><i class="hv-stand" style="left:121px"></i>'+
     '<div class="hv-mon" style="left:302px"><div class="k">⌘2</div><div class="mm"><i style="left:0;top:0;width:218px;height:72px;background:#dcdce0"></i></div><div class="nm">Secondary</div></div><i class="hv-stand" style="left:387px"></i>'+
-    '<div class="hv-lbl hv-blbl">BOARD<span>(4)</span></div><div class="hv-board" data-id="board"></div>'+
-    '<div class="hv-lbl hv-albl"><b style="font-weight:600">ARRANGEMENT</b><span data-id="arrN"></span></div><div class="hv-thumbs" data-id="thumbs"></div>'+
-    '<div class="hv-sep" style="top:636px"></div><div class="hv-add">ADD TO BOARD</div><div class="hv-empty">No other windows to tile</div>'+
+    '<div class="hv-lbl hv-blbl">WINDOWS<span>(4)</span></div><div class="hv-board" data-id="board"></div>'+
+    '<div class="hv-lbl hv-albl"><b style="font-weight:600">SCENE</b><span data-id="arrN"></span></div><div class="hv-thumbs" data-id="thumbs"></div>'+
+    '<div class="hv-sep" style="top:636px"></div><div class="hv-add">ADD WINDOW</div><div class="hv-empty">No other windows to tile</div>'+
     '<div class="hv-sep" style="top:722px"></div>'+
     '<div class="hv-foot"><span><kbd>↩</kbd>Apply</span><span><kbd>←↑↓→</kbd>Choose</span><span><kbd>⌃⇥</kbd>Monitor</span><span><kbd>esc</kbd>Close</span></div>'+
-    '<div class="hv-btns"><div class="hv-up" data-id="upd">Update «Development»<kbd>⌘S</kbd></div><div class="hv-new">Save as new…</div></div>';
+    '';
   $('thumbs').innerHTML=ARRK.map(a=>'<div class="hv-th" data-id="th-'+a+'">'+ARR[a].map((f,i)=>'<i style="'+px(fr(f,62,48,6,3))+';background:'+SHADE[ORDER0[i]]+'"></i>').join('')+'</div>').join('');
   $('board').innerHTML=ORDER0.map((k,i)=>'<div class="hv-tile" data-id="t'+k+'" style="background:'+SHADE[k]+'"><span class="n" style="background:'+BADGE[k]+'"></span><span class="x">×</span>'+ico(k)+'<div class="tt">'+APP[k].t+'</div></div>').join('');
   $('mm').innerHTML=ORDER0.map(k=>'<i data-id="mm'+k+'" style="background:'+SHADE[k]+'"></i>').join('');
@@ -1513,7 +1528,7 @@ function mountClip(root,CLIP){
   const mid=el=>{const b=box(el);return[b.x+b.w/2,b.y+b.h/2]};
   const curTo=el=>{const[x,y]=mid(el);cur(x-5,y-2)};
   const clickAt=el=>{const[x,y]=mid(el);ring(x,y)};
-  function resetHUD(o,a){board(o,a,true);ORDER0.forEach(k=>$('t'+k).classList.remove('lift','drop'));$('upd').classList.remove('press');
+  function resetHUD(o,a){board(o,a,true);ORDER0.forEach(k=>$('t'+k).classList.remove('lift','drop'));
     ['veil','hud','keys','tag','cursor'].forEach(i=>on(i,false));gaps.forEach(i=>on(i,false));$('cursor').classList.remove('slow')}
 
   const ORDER=ORDER0;
@@ -1677,7 +1692,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
 
 (function(){
   const ES={
-    'nav.features':'Funciones','nav.about':'Sobre mí','nav.how':'Cómo funciona','nav.pricing':'Precio','nav.download':'Próximamente',
+    'nav.quickstart':'Inicio rápido','nav.features':'Funciones','nav.about':'Sobre mí','nav.how':'Cómo funciona','nav.pricing':'Precio','nav.download':'Próximamente',
     'hero.eyebrow':'Mosaico de ventanas para macOS 14+','hero.title':'Layouts perfectos.<br>A la primera.',
     'hero.lead':'Finestry coloca tus ventanas en mosaico con el mismo gap en todas partes. Guarda tus disposiciones favoritas como layouts y recupéralas con un atajo.',
     'cta.download':'Próximamente','cta.see':'Verlo en acción','cta.note':'Disponible muy pronto',
@@ -1685,6 +1700,10 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'prob.eyebrow':'El problema','prob.title':'Otras herramientas adivinan el tamaño. Las apps lo rechazan.',
     'prob.p1':'Terminal se ajusta a su rejilla de caracteres. Algunas apps no bajan de un tamaño mínimo. Si pides un tamaño que la app no acepta, salen gaps torcidos y bordes que se pisan.',
     'prob.p2':'Finestry mide antes cada app: su mínimo real y los pasos en que cambia de tamaño. Después planifica todo el layout con esos datos, así que el primer resultado ya es el bueno.',
+    'qs.eyebrow':'Inicio rápido','qs.title':'Listo en tres pasos.',
+    'qs1.t':'Abre el HUD','qs1.p':'Pulsa <kbd class="lp-k">⌥A</kbd> para ver todo el layout de un vistazo. Arrastra las ventanas para reordenar, elige una escena y pulsa Intro.',
+    'qs2.t':'Redimensiona y mueve','qs2.p':'Arrastra cualquier borde — las vecinas se reajustan automáticamente. Cada cambio se guarda en el layout activo en tiempo real.',
+    'qs3.t':'Ponle nombre y atajo','qs3.p':'Guarda tu espacio de trabajo como un layout con nombre — Development, Reuniones, Diseño. Asigna un atajo y cambia con una sola tecla.',
     'feat.eyebrow':'Funciones','feat.title':'Cada cosa en su sitio.',
     'f2.t':'Reordena con el HUD','f2.p':'Abre el HUD para ver todo el layout de un vistazo. Arrastra una ventana sobre otra para intercambiarlas. Pulsa Intro y todas pasan a su nuevo sitio de una vez.',
     'f3.t':'Redimensionado magnético','f3.p':'Redimensiona una ventana y las vecinas se reajustan para llenar el hueco, como piezas en un tablero magnético. El layout se moldea a tus necesidades sin romperse.',
@@ -1697,7 +1716,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     's3.t':'Aplicación','s3.p':'Una comprobación final revisa mínimos, bordes de pantalla, solapes y gaps. Después solo se mueven las ventanas que cambian, una sola vez.',
     'price.eyebrow':'Precio','price.title':'Pagas una vez. Es tuyo.','price.beta':'Muy pronto. Durante la beta, todas las funciones estarán desbloqueadas.',
     'plan.free':'Gratis','plan.getfree':'Próximamente','plan.once':'gratis por ahora','plan.note':'Los planes y precios pueden cambiar antes del lanzamiento.',
-    'free.1':'Hasta 4 ventanas por layout','free.2':'HUD con arrastrar para reordenar','free.3':'Organizar ventanas con ⌥A','free.4':'Redimensionado magnético','free.5':'Una pantalla',
+    'free.2':'HUD con arrastrar para reordenar','free.3':'Organizar ventanas con ⌥A','free.4':'Redimensionado magnético','free.5':'Una pantalla',
     'pro.1':'Todo lo de Gratis','pro.2':'Layouts con nombre','pro.3':'Layouts en varias pantallas','pro.4':'Apartar una ventana','pro.5':'Atajos configurables','pro.6':'Guardado automático de layouts',
     'faq.title':'Preguntas y respuestas.',
     'q1':'¿En qué Macs funciona?','a1':'En cualquier Mac con macOS 14 Sonoma o posterior.',
@@ -1719,7 +1738,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'about.p1':'Hago Finestry yo solo, desde España, en mi tiempo libre. Quería que mis ventanas encajaran perfectas cada vez, así que empecé a construir la herramienta yo mismo.',
     'about.p2':'No hay empresa ni equipo de soporte. Leo y respondo cada mensaje personalmente, así que la respuesta puede tardar unos días.',
     'about.p3':'Una nota sobre el inglés: mi idioma es el español y a menudo uso un traductor. Si algo de lo que escribo suena raro, es por eso. Los mensajes en español siempre son bienvenidos.',
-    'about.contact':'El correo de contacto llegará con la beta.',
+    'about.contact':'beta@finestry.app',
     'q5':'¿Quién responde a mis mensajes?','a5':'Yo. Finestry es un proyecto de una sola persona, así que ten paciencia si la respuesta tarda unos días.'};
   const EN={};document.querySelectorAll('[data-i]').forEach(e=>{EN[e.dataset.i]=e.innerHTML});
   const box=document.getElementById('lang');
