@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#fbfaf7;--fg:#141414;--muted:#6b6b6b;--line:#d4d4d4;--soft:#f0ede6;--card:#fff;--accent:#6b4eff;
+  --bg:#fbfaf7;--fg:#141414;--muted:#6b6b6b;--line:#d4d4d4;--soft:#f0ede6;--card:#fff;--accent:#6b4eff;--lime:#c8f560;
   --display:'Bricolage Grotesque',system-ui,sans-serif;
   --text:'DM Sans',system-ui,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
@@ -52,11 +52,11 @@ body{font:400 17px/1.65 var(--text);color:var(--fg);background:var(--bg);-webkit
 .lp-lang button{font:600 12px/1 var(--text);letter-spacing:0;color:var(--muted);background:none;border:none;padding:0 12px;cursor:pointer;transition:color .2s,background .2s}
 .lp-lang button[aria-pressed="true"]{color:var(--bg);background:var(--fg)}
 .lp-lang .knob{display:none}
-.lp-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 24px;font:600 14px/1 var(--text);letter-spacing:-.01em;color:var(--fg);background:#fff;border:var(--border);border-radius:var(--radius-pill);text-decoration:none;box-shadow:3px 3px 0 var(--fg);transition:box-shadow .15s,transform .15s,background .15s,color .15s;cursor:pointer}
-.lp-btn:hover{background:var(--fg);color:var(--bg);box-shadow:1px 1px 0 var(--fg);transform:translate(2px,2px)}
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 24px;font:600 14px/1 var(--text);letter-spacing:-.01em;color:#fff;background:var(--accent);border:var(--border);border-radius:var(--radius-pill);text-decoration:none;box-shadow:3px 3px 0 var(--fg);transition:box-shadow .15s,transform .15s,background .15s,color .15s;cursor:pointer}
+.lp-btn:hover{background:#5a3de6;color:#fff;box-shadow:1px 1px 0 var(--fg);transform:translate(2px,2px)}
 .lp-btn[aria-disabled="true"]{opacity:.45;pointer-events:none;box-shadow:none}
-.lp-btn.ghost{border-color:var(--muted);color:var(--muted);box-shadow:none}
-.lp-btn.ghost:hover{border-color:var(--fg);color:var(--fg);background:transparent}
+.lp-btn.ghost{background:var(--lime);color:var(--fg);border-color:var(--fg);box-shadow:3px 3px 0 var(--fg)}
+.lp-btn.ghost:hover{background:#b8e550;color:var(--fg);box-shadow:1px 1px 0 var(--fg);transform:translate(2px,2px)}
 
 /* --- HERO --- */
 .lp-hero{padding:100px 0 60px;border-bottom:var(--border)}
