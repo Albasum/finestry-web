@@ -1015,7 +1015,8 @@ footer .lp-in{display:flex;justify-content:space-between;font:500 13px/1 var(--t
             <li data-i="feat.7">Configurable shortcuts</li>
             <li data-i="feat.8">Auto-save layouts</li>
           </ul>
-          <a class="lp-btn" aria-disabled="true" tabindex="-1" data-i="cta.download">Coming soon</a>
+          <a class="lp-btn" data-beta-mailto href="mailto:beta@finestry.app?subject=I%27d%20like%20access%20to%20the%20Finestry%20Beta" data-i="cta.beta">Get beta access</a>
+          <p class="lp-note" style="margin-top:12px;line-height:1.4" data-i="cta.beta_fallback">or email beta@finestry.app</p>
         </div>
       </div>
       <p class="lp-plannote" data-i="plan.note">Public launch coming soon. Final one-time price may change before release.</p>
@@ -1041,7 +1042,8 @@ footer .lp-in{display:flex;justify-content:space-between;font:500 13px/1 var(--t
       <div class="lp-eyebrow" data-i="final.eyebrow">Coming soon</div>
       <h2 class="lp-h2" data-i="final.title">Your windows, in order.</h2>
       <p class="lp-lead" style="margin-inline:auto" data-i="final.lead">Finestry is almost ready for public release. Want early beta access? Write to beta@finestry.app.</p>
-      <div class="lp-cta"><a class="lp-btn" aria-disabled="true" tabindex="-1" data-i="cta.download">Coming soon</a><span class="lp-note">macOS 14+</span></div>
+      <div class="lp-cta"><a class="lp-btn" data-beta-mailto href="mailto:beta@finestry.app?subject=I%27d%20like%20access%20to%20the%20Finestry%20Beta" data-i="cta.beta">Get beta access</a><span class="lp-note">macOS 14+</span></div>
+      <p class="lp-note" style="margin-top:14px;line-height:1.4" data-i="cta.beta_fallback">or email beta@finestry.app</p>
     </div>
   </section>
 </main>
@@ -1221,7 +1223,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'nav.quickstart':'Inicio rápido','nav.features':'Funciones','nav.how':'Cómo funciona','nav.pricing':'Precio','nav.download':'Próximamente',
     'hero.eyebrow':'Mosaico de ventanas para macOS 14+','hero.title':'Layouts perfectos.<br>A la primera.',
     'hero.lead':'Finestry coloca tus ventanas en mosaico con el mismo gap en todas partes. Guarda tus disposiciones favoritas como layouts y recupéralas con un atajo.',
-    'cta.download':'Próximamente','cta.see':'Verlo en acción','cta.note':'Disponible muy pronto',
+    'cta.download':'Próximamente','cta.beta':'Conseguir acceso beta','cta.beta_fallback':'o escríbenos a beta@finestry.app','cta.see':'Verlo en acción','cta.note':'Disponible muy pronto',
     'spec.hud':'abre el HUD','spec.gap':'Gaps a tu medida, idénticos en todas partes',
     'prob.eyebrow':'El problema','prob.title':'Otras herramientas adivinan el tamaño. Las apps lo rechazan.',
     'prob.p1':'Terminal se ajusta a su rejilla de caracteres. Algunas apps no bajan de un tamaño mínimo. Si pides un tamaño que la app no acepta, salen gaps torcidos y bordes que se pisan.',
@@ -1266,9 +1268,14 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'about.contact':'beta@finestry.app',
     'q5':'¿Quién responde a mis mensajes?','a5':'Yo. Finestry es un proyecto de una sola persona, así que ten paciencia si la respuesta tarda unos días.'};
   const EN={};document.querySelectorAll('[data-i]').forEach(e=>{EN[e.dataset.i]=e.innerHTML});
+  const BETA_MAILTO={
+    en:"mailto:beta@finestry.app?subject=I%27d%20like%20access%20to%20the%20Finestry%20Beta",
+    es:"mailto:beta@finestry.app?subject=Quiero%20acceso%20a%20la%20Beta%20de%20Finestry"
+  };
   const box=document.getElementById('lang');
   function apply(l,anim){
     const go=()=>{const d=l==='es'?ES:EN;document.querySelectorAll('[data-i]').forEach(e=>{const v=d[e.dataset.i];if(v!==undefined)e.innerHTML=v});
+      document.querySelectorAll('[data-beta-mailto]').forEach(a=>{a.href=l==='es'?BETA_MAILTO.es:BETA_MAILTO.en});
       document.documentElement.lang=l;box.dataset.lang=l;document.getElementById('lang-en').setAttribute('aria-pressed',l==='en');document.getElementById('lang-es').setAttribute('aria-pressed',l==='es')};
     if(!anim){go();return}
     document.body.classList.add('lp-swapping');setTimeout(()=>{go();document.body.classList.remove('lp-swapping')},180);
