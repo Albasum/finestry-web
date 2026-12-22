@@ -452,7 +452,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:500 13px/1 var(--t
     <div class="lp-in">
       <div class="lp-eyebrow" data-i="hero.eyebrow">Window tiling for macOS 14+</div>
       <h1 class="lp-h1" data-i="hero.title" data-html>Perfect layouts.<br>First try.</h1>
-      <p class="lp-lead" data-i="hero.lead">Finestry tiles your windows with the same gap everywhere. Save your favourite arrangements as layouts and bring them back with one shortcut.</p>
+      <p class="lp-lead" data-i="hero.lead">Finestry doesn't replace macOS Desktops or hijack your screen: it simply arranges your windows, remembers your layouts, and lets you jump back to them in a second.</p>
       <div class="lp-cta">
         <a class="lp-btn" href="#download" data-i="cta.download">Coming soon</a>
         <a class="lp-btn ghost" href="#features" data-i="cta.see">See it in action</a>
@@ -1044,7 +1044,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:500 13px/1 var(--t
     </div>
   </div>
 </div></div>
-          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f5.t">Multi-monitor &amp; Spaces</h3><p class="lp-p" data-i="f5.p">A single layout spans every connected monitor and macOS Space. Apply it and every monitor and Space falls into place at once.</p></div></div>
+          <div class="lp-ftext lp-rv"><h3 class="lp-h3" data-i="f5.t">Multi-monitor &amp; Spaces</h3><p class="lp-p" data-i="f5.p">Each layout lives on the macOS Desktop where you created it. If you activate one from another desktop, macOS switches you there and Finestry arranges your windows — across every connected monitor.</p></div></div>
       </div>
       <div class="lp-featcards lp-rv">
         <div class="lp-fcard"><h3 class="lp-h3" data-i="f6.t">Float &amp; temporary zoom</h3><p class="lp-p" data-i="f6.p">Set a window aside or temporarily zoom it full-screen — neighbours close the gap, and bringing it back restores the layout cleanly.</p><kbd class="lp-k">⌃⌥F</kbd></div>
@@ -1061,7 +1061,7 @@ footer .lp-in{display:flex;justify-content:space-between;font:500 13px/1 var(--t
         <li><b data-i="ex1.t">Custom shortcuts</b><span data-i="ex1.p">Set your own shortcut for every action — including jumping straight to a specific layout.</span></li>
         <li><b data-i="ex3.t">Unlimited layouts</b><span data-i="ex3.p">Create as many layouts as you need. One per project, one per mood.</span></li>
         <li><b data-i="ex4.t">Auto-save</b><span data-i="ex4.p">Every size you adjust by hand is kept in the layout automatically. No need to save after each tweak.</span></li>
-        <li><b data-i="ex2.t">macOS desktops</b><span data-i="ex2.p">Layouts work across different macOS desktops. Each window lands on the right one.</span></li>
+        <li><b data-i="ex2.t">macOS desktops</b><span data-i="ex2.p">Each layout belongs to its native macOS Desktop. Activate one and macOS takes you there while Finestry arranges your windows.</span></li>
       </ul>
     </div>
   </section>
@@ -1350,7 +1350,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
   const ES={
     'nav.quickstart':'Inicio rápido','nav.features':'Funciones','nav.how':'Cómo funciona','nav.pricing':'Precio','nav.download':'Próximamente',
     'hero.eyebrow':'Mosaico de ventanas para macOS 14+','hero.title':'Layouts perfectos.<br>A la primera.',
-    'hero.lead':'Finestry coloca tus ventanas en mosaico con el mismo gap en todas partes. Guarda tus disposiciones favoritas como layouts y recupéralas con un atajo.',
+    'hero.lead':'Finestry no reemplaza los Escritorios de macOS ni secuestra tu pantalla: simplemente ordena tus ventanas, recuerda tus disposiciones y te deja volver a ellas en un segundo.',
     'cta.download':'Próximamente','cta.beta':'Conseguir acceso beta','cta.beta_fallback':'Escríbenos a beta@finestry.app con el título «Beta Finestry»','cta.see':'Verlo en acción','cta.note':'Disponible muy pronto',
     'spec.hud':'abre el HUD','spec.gap':'Gaps a tu medida, idénticos en todas partes',
     'prob.eyebrow':'El problema','prob.title':'Otras herramientas adivinan el tamaño. Las apps lo rechazan.',
@@ -1365,7 +1365,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'f2.t':'HUD y reordenación instantánea','f2.p':'Abre el HUD con ⌥A para encajar y reordenar ventanas de un vistazo y pulsa Intro — o mueve la ventana enfocada directamente con ⌃⌥ + flechas. Cada cambio se guarda automáticamente.',
     'f3.t':'Resize magnético','f3.p':'Arrastra cualquier borde compartido y las ventanas vecinas se reajustan magnéticamente sin dejar huecos — o elige otra distribución desde el HUD (⌥A). Tus proporciones se autoguardan al instante.',
     'f4.t':'Varios layouts en un mismo escritorio','f4.p':'Guarda varios layouts distintos dentro del mismo escritorio de macOS — como un 2×2 de trabajo y un 1×1 de foco en el Escritorio 2 — con autoguardado automático. Alterna al instante desde las pills de la barra de menú o con un atajo.',
-    'f5.t':'Multi-monitor y Spaces','f5.p':'Un único layout abarca todos los monitores conectados y Spaces de macOS. Al aplicarlo, cada monitor y Space queda en su sitio a la vez.',
+    'f5.t':'Multi-monitor y Spaces','f5.p':'Cada layout vive en el Escritorio de macOS donde lo creaste. Si activas uno de otro escritorio, macOS te lleva allí y Finestry coloca tus ventanas — en todos tus monitores conectados.',
     'f6.t':'Flotar y zoom temporal','f6.p':'Aparta una ventana o hazle zoom temporal a pantalla completa — las vecinas cierran el hueco y al devolverla el layout se restaura limpio.',
     'how.eyebrow':'Cómo funciona','how.title':'Mide una vez. Coloca una vez.',
     's1.t':'Sondeo','s1.p':'Un sondeo rápido por ventana descubre los tamaños que cada app acepta de verdad. El resultado se guarda por app y versión.',
@@ -1386,7 +1386,7 @@ document.querySelectorAll('.clip').forEach(el=>mountClip(el,+el.dataset.clip));
     'f10.t':'Cuantización de Terminal y auto-tiling','f10.p':'Respeta la rejilla de caracteres de apps como Terminal sin huecos torcidos, y encaja automáticamente ventanas nuevas en el hueco enfocado mientras cerrar una rellena el espacio.',
     'ex.eyebrow':'Y además',
     'ex1.t':'Atajos personalizables','ex1.p':'Configura tu propio atajo para cada acción, incluido saltar directo a un layout concreto.',
-    'ex2.t':'Escritorios de macOS','ex2.p':'Los layouts funcionan con distintos escritorios de macOS. Cada ventana aterriza en el que le toca.',
+    'ex2.t':'Escritorios de macOS','ex2.p':'Cada layout pertenece a su Escritorio nativo de macOS. Al activarlo, macOS te lleva allí mientras Finestry ordena tus ventanas.',
     'ex3.t':'Layouts sin límite','ex3.p':'Crea tantos layouts como necesites. Uno por proyecto, uno por estado de ánimo.',
     'ex4.t':'Guardado automático','ex4.p':'Cada tamaño que ajustas a mano se guarda en el layout automáticamente. Sin tener que guardar tras cada retoque.',
     'about.eyebrow':'Quién hay detrás','about.title':'Hola, soy Vicent.',
